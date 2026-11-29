@@ -1334,6 +1334,46 @@
       background: var(--primary-soft);
       color: var(--primary);
     }
+    .mexp-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 2px;
+    }
+    .course-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cs-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 4px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-soft);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .cs-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .cs-pill.active {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
 
     @media (max-width: 1180px) { .app { --sidebar-w: 224px; } }
 
@@ -1886,6 +1926,10 @@
             <button class="mobile-export-item" type="button" id="btn-mexp-mmd">📄 Xem mã .mmd</button>
             <button class="mobile-export-item" type="button" id="btn-mexp-svg">🖼️ Tải ảnh SVG</button>
             <button class="mobile-export-item" type="button" id="btn-mexp-png">📸 Tải ảnh PNG (2x)</button>
+            <div class="mexp-sep"></div>
+            <a class="mobile-export-item" href="../index.html" style="text-decoration:none;">🏠 Lộ trình 17 ngày</a>
+            <a class="mobile-export-item" href="../Marketing_TMDT/index.html" style="text-decoration:none;">📘 Sang MKT TMĐT</a>
+            <a class="mobile-export-item" href="../Quan_tri_dich_vu/index.html" style="text-decoration:none;">📙 Sang QT Dịch vụ</a>
           </div>
         </div>
         <button class="btn rose" id="btn-open-bank" title="Mở kho toàn bộ 55 câu hỏi Đề cương + Đáp án chi tiết + Ví dụ VINMEC thống nhất">📚 55 Câu Đề cương</button>
@@ -1898,6 +1942,12 @@
 
     <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
+      <nav class="course-switcher" aria-label="Chuyển nhanh môn học">
+        <a class="cs-pill" href="../index.html" title="Về Trung tâm Lộ trình 17 ngày">🏠 Hub</a>
+        <a class="cs-pill" href="../Marketing_TMDT/index.html" title="Chuyển sang Marketing TMĐT">📘 MKT</a>
+        <a class="cs-pill active" href="./index.html" title="Đang ở Quản trị Chiến lược">📗 QTCL</a>
+        <a class="cs-pill" href="../Quan_tri_dich_vu/index.html" title="Chuyển sang Quản trị Dịch vụ">📙 QTDV</a>
+      </nav>
       <div class="progress-box">
         <div class="progress-head">
           <span>Tiến độ học tập</span>
@@ -4115,7 +4165,29 @@
       exportPngFile();
     });
 
-    selectChapter(0);
+    (function initFromQuery() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const chParam = (params.get('ch') || '').trim().toLowerCase();
+        let initIdx = 0;
+        if (chParam) {
+          const byId = CHAPTERS.findIndex(c => c.id.toLowerCase() === chParam || c.id.toLowerCase() === 'chuong-' + chParam);
+          if (byId !== -1) initIdx = byId;
+          else {
+            const num = parseInt(chParam, 10);
+            if (!Number.isNaN(num) && num >= 0 && num < CHAPTERS.length) initIdx = num;
+          }
+        }
+        selectChapter(initIdx);
+        if (params.get('tab') === 'read' && isMobileViewport()) setMobileTab('read');
+        else if (params.get('tab') === 'bank') {
+          if (isMobileViewport()) setMobileTab('bank');
+          else document.getElementById('btn-open-bank').click();
+        }
+      } catch {
+        selectChapter(0);
+      }
+    })();
     window.addEventListener('resize', () => {
       const nowMobile = isMobileViewport();
       if (wasMobileViewport && !nowMobile) {

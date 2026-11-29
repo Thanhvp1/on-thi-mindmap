@@ -390,7 +390,13 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      text-decoration: none;
+      cursor: pointer;
       transition: all 0.15s ease;
+    }
+    .ch-pill:hover {
+      border-color: var(--primary);
+      color: var(--text);
     }
     .ch-pill.partial {
       border-color: var(--rev-border);
@@ -1640,9 +1646,9 @@
 
       <div class="topbar-actions">
         <button class="btn primary" id="btn-jump-today" type="button">🎯 Hôm nay</button>
-        <a class="btn mkt-link" href="./Marketing_TMDT/index.html" target="_blank" rel="noopener">📘 MKT TMĐT</a>
-        <a class="btn qtcl-link" href="./Quan_tri_chien_luoc/index.html" target="_blank" rel="noopener">📗 QT Chiến lược</a>
-        <a class="btn qtdv-link" href="./Quan_tri_dich_vu/index.html" target="_blank" rel="noopener">📙 QT Dịch vụ</a>
+        <a class="btn mkt-link" href="./Marketing_TMDT/index.html">📘 MKT TMĐT</a>
+        <a class="btn qtcl-link" href="./Quan_tri_chien_luoc/index.html">📗 QT Chiến lược</a>
+        <a class="btn qtdv-link" href="./Quan_tri_dich_vu/index.html">📙 QT Dịch vụ</a>
         <button class="btn flag-btn" id="btn-open-rf" type="button">🚩 Câu khó (<span id="rf-count">0</span>)</button>
         <button class="btn" id="btn-toggle-timer" type="button">⏱️ Bấm giờ</button>
         <button class="btn" id="btn-backup" type="button" title="Sao lưu hoặc khôi phục tiến độ">💾 <span class="btn-backup-lbl">Sao lưu</span></button>
@@ -1654,13 +1660,13 @@
   <main class="container">
     <!-- Quick 3-Subject Strip on Mobile (<= 768px) -->
     <nav class="mobile-subject-strip" aria-label="Truy cập nhanh 3 Mindmap môn học">
-      <a class="mss-btn mkt-link" href="./Marketing_TMDT/index.html" target="_blank" rel="noopener">
+      <a class="mss-btn mkt-link" href="./Marketing_TMDT/index.html">
         <span class="mss-ic">📘</span><span class="mss-txt">MKT TMĐT</span>
       </a>
-      <a class="mss-btn qtcl-link" href="./Quan_tri_chien_luoc/index.html" target="_blank" rel="noopener">
+      <a class="mss-btn qtcl-link" href="./Quan_tri_chien_luoc/index.html">
         <span class="mss-ic">📗</span><span class="mss-txt">QT Chiến lược</span>
       </a>
-      <a class="mss-btn qtdv-link" href="./Quan_tri_dich_vu/index.html" target="_blank" rel="noopener">
+      <a class="mss-btn qtdv-link" href="./Quan_tri_dich_vu/index.html">
         <span class="mss-ic">📙</span><span class="mss-txt">QT Dịch vụ</span>
       </a>
     </nav>
@@ -1716,7 +1722,7 @@
             <h3 class="cc-title">Marketing Thương mại điện tử</h3>
             <div class="cc-meta">7 chương · 330 nút · 120 câu (Đã xong 1/2 Ch.1 = 9 câu)</div>
           </div>
-          <a class="btn sm mkt-link" href="./Marketing_TMDT/index.html" target="_blank" rel="noopener">Mở Mindmap ↗</a>
+          <a class="btn sm mkt-link" href="./Marketing_TMDT/index.html">Mở Mindmap →</a>
         </div>
         <div class="cc-stats">
           <div>
@@ -1748,7 +1754,7 @@
             <h3 class="cc-title">Quản trị Chiến lược</h3>
             <div class="cc-meta">7 chương · 263 nút · 55 câu + 12 ma trận (Đã xong Ch.1)</div>
           </div>
-          <a class="btn sm qtcl-link" href="./Quan_tri_chien_luoc/index.html" target="_blank" rel="noopener">Mở Mindmap ↗</a>
+          <a class="btn sm qtcl-link" href="./Quan_tri_chien_luoc/index.html">Mở Mindmap →</a>
         </div>
         <div class="cc-stats">
           <div>
@@ -1780,7 +1786,7 @@
             <h3 class="cc-title">Quản trị Dịch vụ</h3>
             <div class="cc-meta">6 chương · 184 nút · 43 câu (41+2 · Khởi động ngay 29/11)</div>
           </div>
-          <a class="btn sm qtdv-link" href="./Quan_tri_dich_vu/index.html" target="_blank" rel="noopener">Mở Mindmap ↗</a>
+          <a class="btn sm qtdv-link" href="./Quan_tri_dich_vu/index.html">Mở Mindmap →</a>
         </div>
         <div class="cc-stats">
           <div>
@@ -2450,7 +2456,7 @@
           let icon = '○';
           if (dn > 0 && dn < tot) { cls = 'partial'; icon = '◐'; }
           else if (tot > 0 && dn === tot) { cls = 'done'; icon = '✓'; }
-          return `<span class="ch-pill ${cls}">${icon} ${lbl}</span>`;
+          return `<a class="ch-pill ${cls}" href="${meta.url}?ch=${chNum}" title="Mở thẳng ${meta.fullName} — ${lbl}">${icon} ${lbl}</a>`;
         }).join('');
 
         const inputEl = document.getElementById(`exam-date-${c}`);
@@ -2628,7 +2634,7 @@
                     </div>
                     <div class="task-actions">
                       ${mins > 0 ? `<button class="btn sm" data-start-timer="${mins}" data-timer-title="${escapeHtml(t.label)}" type="button" title="Nạp phiên này vào đồng hồ bấm giờ">▶ ${mins}p</button>` : ''}
-                      <a class="btn sm ${t.course}-link" href="${cMeta.url}" target="_blank" rel="noopener">Mindmap ↗</a>
+                      <a class="btn sm ${t.course}-link" href="${t.ch ? `${cMeta.url}?ch=${t.ch}` : cMeta.url}" title="Mở ${cMeta.fullName}${t.ch ? ' — Chương ' + t.ch : ''}">${t.ch ? `Ch.${t.ch} →` : 'Mindmap →'}</a>
                     </div>
                   </div>
                 `;

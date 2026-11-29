@@ -1,0 +1,40 @@
+flowchart LR
+    classDef root fill:#0f172a,stroke:#0f172a,color:#ffffff,stroke-width:2px,font-weight:bold
+    classDef b0 fill:#eef2ff,stroke:#4f46e5,color:#312e81,stroke-width:1.6px,font-weight:bold
+    classDef l0 fill:#ffffff,stroke:#4f46e5,color:#1e293b,stroke-width:1px
+    classDef b1 fill:#ecfdf5,stroke:#10b981,color:#065f46,stroke-width:1.6px,font-weight:bold
+    classDef l1 fill:#ffffff,stroke:#10b981,color:#1e293b,stroke-width:1px
+    classDef b2 fill:#fffbeb,stroke:#f59e0b,color:#78350f,stroke-width:1.6px,font-weight:bold
+    classDef l2 fill:#ffffff,stroke:#f59e0b,color:#1e293b,stroke-width:1px
+    classDef b3 fill:#f5f3ff,stroke:#8b5cf6,color:#4c1d95,stroke-width:1.6px,font-weight:bold
+    classDef l3 fill:#ffffff,stroke:#8b5cf6,color:#1e293b,stroke-width:1px
+    classDef b4 fill:#fff1f2,stroke:#f43f5e,color:#881337,stroke-width:1.6px,font-weight:bold
+    classDef l4 fill:#ffffff,stroke:#f43f5e,color:#1e293b,stroke-width:1px
+    classDef b5 fill:#ecfeff,stroke:#06b6d4,color:#155e75,stroke-width:1.6px,font-weight:bold
+    classDef l5 fill:#ffffff,stroke:#06b6d4,color:#1e293b,stroke-width:1px
+    classDef b6 fill:#fdf4ff,stroke:#d946ef,color:#701a75,stroke-width:1.6px,font-weight:bold
+    classDef l6 fill:#ffffff,stroke:#d946ef,color:#1e293b,stroke-width:1px
+    classDef b7 fill:#f0fdf4,stroke:#16a34a,color:#14532d,stroke-width:1.6px,font-weight:bold
+    classDef l7 fill:#ffffff,stroke:#16a34a,color:#1e293b,stroke-width:1px
+    R(["CHƯƠNG 4: QUẢN TRỊ QUÁ TRÌNH CUNG ỨNG DV"]):::root
+    R --> B1["4.1 Khái niệm & Đặc điểm quá trình cung ứng"]:::b0
+    B1 --> N2("4.1.1 Khái niệm & 4 đặc điểm đầu tiên"):::l0
+    B1 --> N3("4.1.2 Ba trạng thái cung ứng dịch vụ"):::l0
+    R --> B4["4.2 Hệ thống cung ứng DV (Bổ sung GT)"]:::b1
+    B4 --> N5("4.2.1 Service Blueprint (Đường ranh giới trực quan)"):::l1
+    B4 --> N6("4.2.2 Định vị Phức tạp × Khác biệt"):::l1
+    B4 --> N7("4.2.3 Bốn cách tiếp cận & Bảng 4.2 Tiếp xúc cao/thấp"):::l1
+    R --> B8["4.3.1 Quản lý khả năng cung & Nhân tố ảnh hưởng"]:::b2
+    B8 --> N9("Sáu nội dung quản lý khả năng cung (N3-C11)"):::l2
+    B8 --> N10("Nhân tố ảnh hưởng cung (1 DN vs Nhiều DN)"):::l2
+    R --> B11["4.3.2 Quản lý & Đo lường Chất lượng dịch vụ"]:::b3
+    B11 --> N12("a. Quan niệm, ISO & Mô hình 5 lỗ hổng CLDV"):::l3
+    N12 --- N13("5 cách tiếp cận Garvin & Khái niệm ISO"):::l3
+    N12 --- N14("Mô hình 5 lỗ hổng CLDV (Gap 1 → Gap 5)"):::l3
+    B11 --> N15("b. Đo lường CLDV: 2 bộ phận, 10 tiêu chí & PP đo"):::l3
+    N15 --- N16("Sự cần thiết & 2 bộ phận CL (Kỹ thuật/Chức năng)"):::l3
+    N15 --- N17("10 tiêu chí Parasuraman & 5 yếu tố SERVQUAL"):::l3
+    N15 --- N18("4 nhóm PP đo (SERVQUAL · SERVPERF · Tomy D. Anderson · Baldrige)"):::l3
+    B11 --> N19("c. Nội dung, Quy trình & Chiến lược quản trị CLDV"):::l3
+    N19 --- N20("8 nội dung & Quy trình 4 bước quản trị CLDV"):::l3
+    N19 --- N21("2 chiến lược (ES=PS vs PS>ES), TQM & Poka-Yoke"):::l3

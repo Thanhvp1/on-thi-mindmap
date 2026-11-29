@@ -1,0 +1,3084 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trung tâm Theo dõi Lộ trình 17 Ngày Vừa sức (29/11 – 15/12 · Thi 16/12/2026)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-accent: radial-gradient(1100px 420px at 15% -10%, rgba(79, 70, 229, 0.09), transparent 65%),
+                   radial-gradient(900px 380px at 90% -15%, rgba(16, 185, 129, 0.08), transparent 60%);
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --surface-hover: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --text-muted: #64748b;
+
+      --mkt: #2563eb;
+      --mkt-soft: #eff6ff;
+      --mkt-border: #bfdbfe;
+      --mkt-text: #1e40af;
+
+      --qtcl: #059669;
+      --qtcl-soft: #ecfdf5;
+      --qtcl-border: #a7f3d0;
+      --qtcl-text: #065f46;
+
+      --qtdv: #6d28d9;
+      --qtdv-soft: #f5f3ff;
+      --qtdv-border: #ddd6fe;
+      --qtdv-text: #4c1d95;
+
+      --rev: #d97706;
+      --rev-soft: #fffbeb;
+      --rev-border: #fde68a;
+      --rev-text: #92400e;
+
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-accent: radial-gradient(1100px 420px at 15% -10%, rgba(99, 102, 241, 0.16), transparent 65%),
+                   radial-gradient(900px 380px at 90% -15%, rgba(16, 185, 129, 0.12), transparent 60%);
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --surface-hover: #172033;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --mkt: #60a5fa;
+      --mkt-soft: rgba(37, 99, 235, 0.16);
+      --mkt-border: rgba(96, 165, 250, 0.32);
+      --mkt-text: #93c5fd;
+
+      --qtcl: #34d399;
+      --qtcl-soft: rgba(5, 150, 105, 0.16);
+      --qtcl-border: rgba(52, 211, 153, 0.32);
+      --qtcl-text: #6ee7b7;
+
+      --qtdv: #a78bfa;
+      --qtdv-soft: rgba(124, 58, 237, 0.18);
+      --qtdv-border: rgba(167, 139, 250, 0.34);
+      --qtdv-text: #c4b5fd;
+
+      --rev: #fbbf24;
+      --rev-soft: rgba(217, 119, 6, 0.16);
+      --rev-border: rgba(251, 191, 36, 0.32);
+      --rev-text: #fde68a;
+
+      --rose: #fb7185;
+      --rose-soft: rgba(225, 29, 72, 0.16);
+      --rose-border: rgba(251, 113, 133, 0.32);
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-accent);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #059669);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .today-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--mkt-soft);
+      color: var(--mkt-text);
+      border: 1px solid var(--mkt-border);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+      transform: translateY(-1px);
+    }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .btn.sm {
+      height: 28px;
+      padding: 0 9px;
+      font-size: 11.5px;
+      border-radius: 7px;
+    }
+    .btn.mkt-link { border-color: var(--mkt-border); background: var(--mkt-soft); color: var(--mkt-text); }
+    .btn.qtcl-link { border-color: var(--qtcl-border); background: var(--qtcl-soft); color: var(--qtcl-text); }
+    .btn.qtdv-link { border-color: var(--qtdv-border); background: var(--qtdv-soft); color: var(--qtdv-text); }
+    .btn.flag-btn { border-color: var(--rose-border); background: var(--rose-soft); color: var(--rose); }
+
+    /* Container */
+    .container {
+      max-width: 1320px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Hero KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .kpi-val {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .kpi-val small {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kpi-foot {
+      font-size: 12px;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pace-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .pace-ahead { background: var(--qtcl-soft); color: var(--qtcl-text); border: 1px solid var(--qtcl-border); }
+    .pace-behind { background: var(--rev-soft); color: var(--rev-text); border: 1px solid var(--rev-border); }
+
+    /* 3 Course Cards */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 1024px) { .courses-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+    .course-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .course-card.mkt::before { background: var(--mkt); }
+    .course-card.qtcl::before { background: var(--qtcl); }
+    .course-card.qtdv::before { background: var(--qtdv); }
+
+    .cc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cc-code {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .mkt .cc-code { background: var(--mkt-soft); color: var(--mkt-text); border: 1px solid var(--mkt-border); }
+    .qtcl .cc-code { background: var(--qtcl-soft); color: var(--qtcl-text); border: 1px solid var(--qtcl-border); }
+    .qtdv .cc-code { background: var(--qtdv-soft); color: var(--qtdv-text); border: 1px solid var(--qtdv-border); }
+
+    .cc-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .cc-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .cc-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+    .cc-stat-lbl { font-size: 11px; color: var(--text-muted); }
+    .cc-stat-num { font-weight: 800; font-size: 14.5px; }
+
+    .mkt .progress-fill { background: var(--mkt); }
+    .qtcl .progress-fill { background: var(--qtcl); }
+    .qtdv .progress-fill { background: var(--qtdv); }
+
+    .chapter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ch-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8.5px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .ch-pill.partial {
+      border-color: var(--rev-border);
+      background: var(--rev-soft);
+      color: var(--rev-text);
+    }
+    .ch-pill.done {
+      border-color: var(--qtcl-border);
+      background: var(--qtcl-soft);
+      color: var(--qtcl-text);
+    }
+
+    .cc-exam-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-soft);
+      flex-wrap: wrap;
+    }
+    .exam-date-input {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .sync-hint {
+      font-size: 11.5px;
+      color: var(--qtcl-text);
+      background: var(--qtcl-soft);
+      border: 1px solid var(--qtcl-border);
+      padding: 4px 8px;
+      border-radius: 7px;
+      display: none;
+    }
+    .sync-hint.show { display: block; }
+
+    /* 17-Day Heatmap Strip */
+    .heatmap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .hm-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .heatmap-strip {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(18, minmax(46px, 1fr));
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .hm-cell {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      border-radius: 9px;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      user-select: none;
+    }
+    .hm-cell:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .hm-cell.weekend { border-style: solid; border-width: 1.5px; }
+    .hm-cell.partial {
+      background: var(--rev-soft);
+      border-color: var(--rev-border);
+      color: var(--rev-text);
+    }
+    .hm-cell.done {
+      background: var(--qtcl-soft);
+      border-color: var(--qtcl);
+      color: var(--qtcl-text);
+    }
+    .hm-cell.is-today {
+      box-shadow: 0 0 0 2.5px var(--primary);
+    }
+    .hm-dow { font-size: 10px; font-weight: 700; opacity: 0.78; }
+    .hm-date { font-size: 11.5px; font-weight: 800; }
+    .hm-pct { font-size: 10px; font-weight: 700; }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { background: var(--surface-alt); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 330px;
+    }
+    .search-box input {
+      width: 100%;
+      height: 34px;
+      padding: 0 48px 0 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .search-box input:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .search-box .s-ic {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .search-box kbd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+
+    /* Sprint Banner */
+    .sprint-header {
+      margin-top: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--surface), var(--surface-alt));
+      border-left: 4px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sprint-header.baseline-sprint {
+      border-left-color: var(--qtcl);
+    }
+    .sprint-header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .sprint-header p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .sprint-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Day Cards */
+    .days-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      scroll-margin-top: 76px;
+    }
+    .day-card.is-today {
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .day-card.day-complete {
+      border-color: var(--qtcl-border);
+    }
+    .day-head {
+      padding: 13px 18px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .day-card.day-complete .day-head {
+      background: var(--qtcl-soft);
+    }
+    .day-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .day-num {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .day-date-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .day-focus-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+    .wknd-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--rev-soft);
+      color: var(--rev-text);
+      border: 1px solid var(--rev-border);
+    }
+    .today-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+    }
+    .day-head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .day-hours-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    /* Task Rows inside Day */
+    .tasks-wrap {
+      padding: 8px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: all 0.14s ease;
+    }
+    .task-row:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+    .task-row.done {
+      opacity: 0.75;
+      background: var(--surface-alt);
+    }
+    .task-row.done .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 900;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+    .task-check:hover { border-color: var(--primary); }
+    .task-row.done .task-check {
+      background: var(--qtcl);
+      border-color: var(--qtcl);
+      color: #fff;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .task-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .t-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1.5px 7.5px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .t-badge.mkt { background: var(--mkt-soft); color: var(--mkt-text); border-color: var(--mkt-border); }
+    .t-badge.qtcl { background: var(--qtcl-soft); color: var(--qtcl-text); border-color: var(--qtcl-border); }
+    .t-badge.qtdv { background: var(--qtdv-soft); color: var(--qtdv-text); border-color: var(--qtdv-border); }
+    .t-badge.type-study { background: var(--surface-alt); color: var(--text-soft); border-color: var(--border); }
+    .t-badge.type-rev { background: var(--rev-soft); color: var(--rev-text); border-color: var(--rev-border); }
+    .t-badge.type-exam { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .t-badge.type-base { background: var(--qtcl-soft); color: var(--qtcl-text); border-color: var(--qtcl-border); }
+    .t-hours {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+    }
+    .t-qcount {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .task-desc {
+      font-size: 12.8px;
+      color: var(--text-soft);
+    }
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* Day Note */
+    .day-note-bar {
+      padding: 0 14px 12px;
+    }
+    .day-note-input {
+      width: 100%;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .day-note-input:focus {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Floating Focus Timer */
+    .timer-dock {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 14px 16px;
+      width: 306px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .timer-dock.open { display: flex; }
+    .timer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .timer-task-lbl {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .timer-clock {
+      font-size: 34px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      letter-spacing: 0.02em;
+      padding: 4px 0;
+    }
+    .timer-presets {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+    }
+    .timer-controls .btn { flex: 1; justify-content: center; }
+
+    /* Modal (Red-Flag Vault & Backup) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 15.5px;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rf-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rf-select, .rf-input {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .rf-input { flex: 1; min-width: 200px; }
+    .rf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rf-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+    }
+    .rf-item.resolved { opacity: 0.6; text-decoration: line-through; }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile-only elements hidden on Desktop (> 768px) */
+    .mobile-subject-strip,
+    .hub-mobile-bar {
+      display: none;
+    }
+
+    /* ==================== MOBILE UI (<= 768px) ==================== */
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+        background-attachment: scroll;
+      }
+
+      /* 1. Compact 1-row Sticky Topbar (~54px) */
+      .topbar {
+        padding: 8px 12px;
+      }
+      .topbar-inner {
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .brand {
+        min-width: 0;
+        flex: 1;
+        gap: 9px;
+      }
+      .brand-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 12px;
+      }
+      .brand-info {
+        min-width: 0;
+        flex: 1;
+      }
+      .brand-title {
+        font-size: 13.5px;
+        line-height: 1.22;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .brand-sub {
+        flex-wrap: nowrap;
+        min-width: 0;
+        margin-top: 2px;
+        gap: 6px;
+      }
+      .brand-sub-desc {
+        display: none;
+      }
+      .today-pill {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: inline-block;
+        vertical-align: middle;
+        font-size: 11px;
+        line-height: 1.4;
+        padding: 1px 8px;
+      }
+      .topbar-actions {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        gap: 6px;
+      }
+      #btn-jump-today,
+      #btn-open-rf,
+      #btn-toggle-timer,
+      .topbar-actions .mkt-link,
+      .topbar-actions .qtcl-link,
+      .topbar-actions .qtdv-link {
+        display: none;
+      }
+      #btn-backup,
+      #btn-theme {
+        height: 34px;
+        min-width: 34px;
+        padding: 0 10px;
+        justify-content: center;
+      }
+      .btn:hover {
+        transform: none;
+      }
+
+      /* Container & Quick 3-Subject Strip */
+      .container {
+        margin-top: 12px;
+        padding: 0 12px;
+        gap: 12px;
+      }
+      .mobile-subject-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .mss-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: 40px;
+        padding: 6px 8px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-xs);
+        min-width: 0;
+        white-space: nowrap;
+        transition: transform 0.12s ease, opacity 0.12s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mss-btn:active {
+        transform: scale(0.98);
+      }
+      .mss-btn.mkt-link { background: var(--mkt-soft); border-color: var(--mkt-border); color: var(--mkt-text); }
+      .mss-btn.qtcl-link { background: var(--qtcl-soft); border-color: var(--qtcl-border); color: var(--qtcl-text); }
+      .mss-btn.qtdv-link { background: var(--qtdv-soft); border-color: var(--qtdv-border); color: var(--qtdv-text); }
+      .mss-ic {
+        flex-shrink: 0;
+        font-size: 13px;
+        line-height: 1;
+      }
+      .mss-txt {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* 3. Sharp 2x2 KPI Grid & Course Cards */
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .kpi-card {
+        padding: 12px;
+        gap: 8px;
+        min-width: 0;
+        border-radius: 12px;
+      }
+      .kpi-head {
+        font-size: 10.5px;
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .kpi-head > span:first-child {
+        min-width: 0;
+        flex: 1;
+        overflow-wrap: break-word;
+      }
+      .kpi-head > span:last-child {
+        flex-shrink: 0;
+        white-space: nowrap;
+        color: var(--primary);
+        font-weight: 800;
+      }
+      .kpi-val {
+        font-size: 20px;
+        line-height: 1.15;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .kpi-val small {
+        font-size: 11.5px;
+        line-height: 1.25;
+      }
+      .kpi-foot {
+        font-size: 11px;
+        line-height: 1.3;
+        flex-wrap: wrap;
+        gap: 4px 6px;
+      }
+      .pace-tag {
+        font-size: 10.5px;
+        padding: 1.5px 6px;
+        white-space: nowrap;
+      }
+
+      .courses-grid {
+        gap: 12px;
+      }
+      .course-card {
+        padding: 14px;
+        gap: 10px;
+        min-width: 0;
+      }
+      .cc-top > div {
+        min-width: 0;
+        flex: 1;
+      }
+      .cc-code {
+        white-space: normal;
+        line-height: 1.35;
+      }
+      .cc-title {
+        font-size: 15px;
+        line-height: 1.25;
+      }
+      .cc-stats {
+        padding: 9px 10px;
+        gap: 8px;
+      }
+      .cc-exam-row {
+        gap: 8px;
+        align-items: center;
+      }
+      .exam-date-input {
+        min-height: 36px;
+        height: 36px;
+        font-size: 16px;
+        padding: 0 9px;
+      }
+
+      /* 4. 17-Day Heatmap & Horizontal 1-Row Filter Chips */
+      .heatmap-card {
+        padding: 13px 14px;
+      }
+      .section-head {
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .section-title {
+        font-size: 13.5px;
+        line-height: 1.35;
+      }
+      .heatmap-legend {
+        gap: 10px;
+        font-size: 11px;
+      }
+      .heatmap-strip {
+        grid-template-columns: repeat(18, minmax(48px, 1fr));
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        padding: 3px 3px 6px;
+      }
+      .hm-cell {
+        min-width: 48px;
+        min-height: 54px;
+        padding: 6px 4px;
+        scroll-snap-align: center;
+      }
+      .hm-cell:hover {
+        transform: none;
+      }
+
+      .filter-bar {
+        padding: 12px;
+        gap: 9px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      #phase-filters,
+      #course-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        padding-bottom: 2px;
+      }
+      #phase-filters::-webkit-scrollbar,
+      #course-filters::-webkit-scrollbar {
+        display: none;
+      }
+      #phase-filters .chip,
+      #course-filters .chip {
+        flex-shrink: 0;
+        white-space: nowrap;
+        height: 34px;
+        padding: 0 12px;
+      }
+      .search-box {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        flex: none;
+      }
+      .search-box kbd {
+        display: none;
+      }
+      #search-input {
+        height: 40px;
+        padding: 0 12px 0 34px;
+        font-size: 16px;
+      }
+      .day-note-input {
+        min-height: 38px;
+        padding: 8px 11px;
+        font-size: 16px;
+      }
+      .rf-input,
+      .rf-select {
+        min-height: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+
+      /* 5. Day Cards, Timer Dock, Bottom Sheet Modals & Toast */
+      .day-card {
+        scroll-margin-top: 64px;
+      }
+      .sprint-header {
+        padding: 11px 13px;
+        gap: 8px;
+      }
+      .sprint-header h2 {
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      .sprint-header p {
+        font-size: 12px;
+      }
+
+      .timer-dock {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+        padding: 13px 14px;
+      }
+      .timer-presets {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .timer-presets .btn.sm {
+        padding: 0 4px;
+        font-size: 11px;
+        min-height: 32px;
+        justify-content: center;
+      }
+      .timer-controls .btn {
+        min-height: 38px;
+      }
+
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal {
+        max-width: 100% !important;
+        width: 100%;
+        border-radius: 18px 18px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        max-height: 88vh;
+        max-height: 88dvh;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .modal::before {
+        content: '';
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--border-strong);
+        margin: 8px auto 0;
+        flex-shrink: 0;
+      }
+      .modal-head {
+        padding: 12px 16px;
+        font-size: 14.5px;
+        gap: 10px;
+      }
+      .modal-body {
+        padding: 14px 16px 18px;
+      }
+      .rf-form {
+        gap: 8px;
+      }
+      .rf-input {
+        min-width: 0;
+        flex: 1 1 100%;
+      }
+      .rf-select {
+        flex: 1 1 150px;
+      }
+      .rf-form button[type="submit"] {
+        height: 40px;
+        padding: 0 14px;
+      }
+
+      .toast {
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 24px);
+        width: max-content;
+        text-align: center;
+        white-space: normal;
+      }
+
+      /* 2. Fixed Bottom Navigation Bar (.hub-mobile-bar) */
+      .hub-mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(56px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        z-index: 75;
+        box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
+      }
+      html[data-theme="dark"] .hub-mobile-bar {
+        box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.35);
+      }
+      .hmb-btn {
+        min-height: 48px;
+        height: 56px;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 4px 2px;
+        font-family: inherit;
+        cursor: pointer;
+        position: relative;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.15s ease, background 0.15s ease;
+      }
+      .hmb-btn:active {
+        background: var(--surface-alt);
+      }
+      .hmb-btn.active,
+      .hmb-btn.dock-open {
+        color: var(--primary);
+      }
+      .hmb-btn.active::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 24%;
+        right: 24%;
+        height: 2.5px;
+        border-radius: 0 0 999px 999px;
+        background: var(--primary);
+      }
+      .hmb-ic-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        line-height: 1.1;
+      }
+      .hmb-lbl {
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+      .hmb-badge {
+        position: absolute;
+        top: -5px;
+        right: -13px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface-alt);
+        color: var(--text-muted);
+        border: 1px solid var(--border-strong);
+      }
+      .hmb-badge.has-items {
+        background: var(--rose);
+        color: #fff;
+        border-color: var(--rose);
+      }
+      .hmb-live-dot {
+        display: none;
+        position: absolute;
+        top: -2px;
+        right: -6px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--qtcl);
+        box-shadow: 0 0 0 2px var(--surface);
+      }
+      .hmb-btn.is-running .hmb-live-dot {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .day-head {
+        padding: 11px 12px;
+        gap: 8px;
+      }
+      .day-head-left {
+        gap: 6px;
+      }
+      .day-focus-label {
+        width: 100%;
+        font-size: 12.5px;
+        line-height: 1.35;
+      }
+      .day-head-right {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border);
+      }
+      .tasks-wrap {
+        padding: 8px 10px 10px;
+      }
+      .day-note-bar {
+        padding: 0 10px 10px;
+      }
+      .task-row {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 11px;
+      }
+      .task-check {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-top: 1px;
+      }
+      .task-body {
+        flex: 1 1 calc(100% - 38px);
+        min-width: 0;
+      }
+      .task-actions {
+        width: 100%;
+        padding-left: 38px;
+        gap: 8px;
+      }
+      .task-actions .btn.sm {
+        min-height: 32px;
+        height: 32px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .cc-exam-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .cc-exam-row > div {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .exam-date-input {
+        flex: 1;
+        max-width: 185px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .btn-backup-lbl {
+        display: none;
+      }
+      #btn-backup,
+      #btn-theme {
+        padding: 0;
+        width: 34px;
+      }
+      .mss-btn {
+        padding: 6px 5px;
+        gap: 4px;
+        font-size: 11.5px;
+      }
+      .rf-item {
+        flex-wrap: wrap;
+      }
+      .rf-form button[type="submit"] {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      .backup-actions-wrap .btn {
+        width: 100%;
+        min-height: 40px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .timer-presets {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">17D</div>
+        <div class="brand-info">
+          <div class="brand-title">Lộ Trình 17 Ngày Vừa Sức (29/11 – 15/12 · Thi 16/12/2026)</div>
+          <div class="brand-sub">
+            <span class="brand-sub-desc">Ngày thường 3.5h · Cuối tuần 5.0h · Tổng 67.0h mới · 777 nút · 218 câu</span>
+            <span class="today-pill" id="live-date-pill">📅 Đang tải ngày...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn primary" id="btn-jump-today" type="button">🎯 Hôm nay</button>
+        <a class="btn mkt-link" href="./Marketing_TMDT/index.html" target="_blank" rel="noopener">📘 MKT TMĐT</a>
+        <a class="btn qtcl-link" href="./Quan_tri_chien_luoc/index.html" target="_blank" rel="noopener">📗 QT Chiến lược</a>
+        <a class="btn qtdv-link" href="./Quan_tri_dich_vu/index.html" target="_blank" rel="noopener">📙 QT Dịch vụ</a>
+        <button class="btn flag-btn" id="btn-open-rf" type="button">🚩 Câu khó (<span id="rf-count">0</span>)</button>
+        <button class="btn" id="btn-toggle-timer" type="button">⏱️ Bấm giờ</button>
+        <button class="btn" id="btn-backup" type="button" title="Sao lưu hoặc khôi phục tiến độ">💾 <span class="btn-backup-lbl">Sao lưu</span></button>
+        <button class="btn" id="btn-theme" type="button" title="Đổi giao diện Sáng / Tối">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quick 3-Subject Strip on Mobile (<= 768px) -->
+    <nav class="mobile-subject-strip" aria-label="Truy cập nhanh 3 Mindmap môn học">
+      <a class="mss-btn mkt-link" href="./Marketing_TMDT/index.html" target="_blank" rel="noopener">
+        <span class="mss-ic">📘</span><span class="mss-txt">MKT TMĐT</span>
+      </a>
+      <a class="mss-btn qtcl-link" href="./Quan_tri_chien_luoc/index.html" target="_blank" rel="noopener">
+        <span class="mss-ic">📗</span><span class="mss-txt">QT Chiến lược</span>
+      </a>
+      <a class="mss-btn qtdv-link" href="./Quan_tri_dich_vu/index.html" target="_blank" rel="noopener">
+        <span class="mss-ic">📙</span><span class="mss-txt">QT Dịch vụ</span>
+      </a>
+    </nav>
+
+    <!-- 4 KPI Overview Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-head"><span>⏳ Quỹ Giờ 17 Ngày (3.5h / 5.0h)</span><span id="kpi-pct-txt">0%</span></div>
+        <div class="kpi-val"><span id="kpi-hours-done">0.0</span><small>/ 67.0 giờ</small></div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-hours-bar" style="width:0%"></div></div>
+        <div class="kpi-foot">
+          <span id="kpi-tasks-done">0 / 47 phiên hoàn thành</span>
+          <span class="pace-tag pace-ahead" id="kpi-pace-tag">Đúng tiến độ</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head"><span>📚 Độ Phủ Đề Cương (3 Môn)</span><span id="kpi-q-pct">6.9%</span></div>
+        <div class="kpi-val"><span id="kpi-q-done">15</span><small>/ 218 câu</small></div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-q-bar" style="width:6.9%"></div></div>
+        <div class="kpi-foot">
+          <span id="kpi-ch-done">1 / 20 chương trọn vẹn (+1/2 Ch.1 MKT)</span>
+          <span>Đích 100%: 13/12</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head"><span>🔁 Vòng Lặp Chống Quên (R1·R2·R3)</span><span id="kpi-rev-pct">0%</span></div>
+        <div class="kpi-val"><span id="kpi-rev-done">0</span><small>/ <span id="kpi-rev-total">21</span> phiên ôn</small></div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-rev-bar" style="width:0%;background:linear-gradient(90deg,#f59e0b,#ea580c)"></div></div>
+        <div class="kpi-foot">
+          <span>30p ôn bài cũ cuối mỗi buổi học</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head"><span>🗓️ Đếm Ngược Kỳ Thi 16/12</span><span id="kpi-days-done">0/17 ngày</span></div>
+        <div class="kpi-val"><span id="kpi-countdown-num">17</span><small id="kpi-countdown-unit">ngày tới Giờ G 16/12</small></div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-days-bar" style="width:0%;background:linear-gradient(90deg,#10b981,#059669)"></div></div>
+        <div class="kpi-foot">
+          <span id="kpi-next-milestone">Mốc GĐ 1 (04/12): 15/89 câu</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Course Cards -->
+    <section class="courses-grid">
+      <!-- MKT TMDT -->
+      <article class="course-card mkt">
+        <div class="cc-top">
+          <div>
+            <span class="cc-code">SMGM0511 · Còn 6.5 chương (38.4% giờ mới)</span>
+            <h3 class="cc-title">Marketing Thương mại điện tử</h3>
+            <div class="cc-meta">7 chương · 330 nút · 120 câu (Đã xong 1/2 Ch.1 = 9 câu)</div>
+          </div>
+          <a class="btn sm mkt-link" href="./Marketing_TMDT/index.html" target="_blank" rel="noopener">Mở Mindmap ↗</a>
+        </div>
+        <div class="cc-stats">
+          <div>
+            <div class="cc-stat-lbl">Giờ mới (29/11–15/12)</div>
+            <div class="cc-stat-num"><span id="c-mkt-hrs">0.0</span> / 25.75h</div>
+          </div>
+          <div>
+            <div class="cc-stat-lbl">Câu đề cương đã phủ</div>
+            <div class="cc-stat-num"><span id="c-mkt-q">9</span> / 120 câu</div>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="c-mkt-bar" style="width:0%"></div></div>
+        <div class="chapter-pills" id="pills-mkt"></div>
+        <div class="sync-hint" id="sync-mkt"></div>
+        <div class="cc-exam-row">
+          <label for="exam-date-mkt">📅 Ngày thi mặc định:</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input class="exam-date-input" type="date" id="exam-date-mkt" data-exam-course="mkt" />
+            <span id="exam-cd-mkt" style="font-weight:700;"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- QTCL -->
+      <article class="course-card qtcl">
+        <div class="cc-top">
+          <div>
+            <span class="cc-code">SMGM0111 · Còn 6 chương (33.2% giờ mới)</span>
+            <h3 class="cc-title">Quản trị Chiến lược</h3>
+            <div class="cc-meta">7 chương · 263 nút · 55 câu + 12 ma trận (Đã xong Ch.1)</div>
+          </div>
+          <a class="btn sm qtcl-link" href="./Quan_tri_chien_luoc/index.html" target="_blank" rel="noopener">Mở Mindmap ↗</a>
+        </div>
+        <div class="cc-stats">
+          <div>
+            <div class="cc-stat-lbl">Giờ mới (29/11–15/12)</div>
+            <div class="cc-stat-num"><span id="c-qtcl-hrs">0.0</span> / 22.25h</div>
+          </div>
+          <div>
+            <div class="cc-stat-lbl">Câu đề cương đã phủ</div>
+            <div class="cc-stat-num"><span id="c-qtcl-q">6</span> / 55 câu</div>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="c-qtcl-bar" style="width:0%"></div></div>
+        <div class="chapter-pills" id="pills-qtcl"></div>
+        <div class="sync-hint" id="sync-qtcl"></div>
+        <div class="cc-exam-row">
+          <label for="exam-date-qtcl">📅 Ngày thi mặc định:</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input class="exam-date-input" type="date" id="exam-date-qtcl" data-exam-course="qtcl" />
+            <span id="exam-cd-qtcl" style="font-weight:700;"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- QTDV -->
+      <article class="course-card qtdv">
+        <div class="cc-top">
+          <div>
+            <span class="cc-code">TEMG2911 · Còn 6 chương (28.4% giờ mới)</span>
+            <h3 class="cc-title">Quản trị Dịch vụ</h3>
+            <div class="cc-meta">6 chương · 184 nút · 43 câu (41+2 · Khởi động ngay 29/11)</div>
+          </div>
+          <a class="btn sm qtdv-link" href="./Quan_tri_dich_vu/index.html" target="_blank" rel="noopener">Mở Mindmap ↗</a>
+        </div>
+        <div class="cc-stats">
+          <div>
+            <div class="cc-stat-lbl">Giờ mới (29/11–15/12)</div>
+            <div class="cc-stat-num"><span id="c-qtdv-hrs">0.0</span> / 19.00h</div>
+          </div>
+          <div>
+            <div class="cc-stat-lbl">Câu đề cương đã phủ</div>
+            <div class="cc-stat-num"><span id="c-qtdv-q">0</span> / 43 câu</div>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="c-qtdv-bar" style="width:0%"></div></div>
+        <div class="chapter-pills" id="pills-qtdv"></div>
+        <div class="sync-hint" id="sync-qtdv"></div>
+        <div class="cc-exam-row">
+          <label for="exam-date-qtdv">📅 Ngày thi mặc định:</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input class="exam-date-input" type="date" id="exam-date-qtdv" data-exam-course="qtdv" />
+            <span id="exam-cd-qtdv" style="font-weight:700;"></span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 17-Day Heatmap -->
+    <section class="heatmap-card">
+      <div class="section-head">
+        <div class="section-title">🗺️ Bản Đồ Tiến Độ Mốc Nền + 17 Ngày Vừa Sức (Nhấn vào ô bất kỳ để chuyển nhanh)</div>
+        <div class="heatmap-legend">
+          <span><i class="hm-dot" style="background:var(--surface-alt);border:1px solid var(--border-strong)"></i>Chưa học</span>
+          <span><i class="hm-dot" style="background:var(--rev-soft);border:1px solid var(--rev-border)"></i>Đang học dở</span>
+          <span><i class="hm-dot" style="background:var(--qtcl-soft);border:1px solid var(--qtcl)"></i>Hoàn thành 100%</span>
+        </div>
+      </div>
+      <div class="heatmap-strip" id="heatmap-strip"></div>
+    </section>
+
+    <!-- Filter & Search -->
+    <section class="filter-bar">
+      <div class="filter-group" id="phase-filters">
+        <button class="chip active" data-phase="all" type="button">Tất cả (Nền + 17 ngày)</button>
+        <button class="chip" data-phase="0" type="button">✓ Nền (&lt;29/11)</button>
+        <button class="chip" data-phase="1" type="button">GĐ 1: 29/11–04/12</button>
+        <button class="chip" data-phase="2" type="button">GĐ 2: 05–10/12</button>
+        <button class="chip" data-phase="3" type="button">GĐ 3: 11–15/12</button>
+      </div>
+
+      <div class="filter-group" id="course-filters">
+        <button class="chip active" data-course="all" type="button">Mọi môn</button>
+        <button class="chip" data-course="mkt" type="button">📘 MKT TMĐT</button>
+        <button class="chip" data-course="qtcl" type="button">📗 QTCL</button>
+        <button class="chip" data-course="qtdv" type="button">📙 QTDV</button>
+        <button class="chip" data-course="incomplete" type="button">⏳ Chưa xong</button>
+      </div>
+
+      <div class="search-box">
+        <span class="s-ic">🔍</span>
+        <input type="text" id="search-input" placeholder="Tìm chương, EFAS, TOWS, hàng chờ, SEM..." />
+        <kbd>Ctrl+K</kbd>
+      </div>
+    </section>
+
+    <!-- Days Schedule List -->
+    <section class="days-list" id="days-container"></section>
+  </main>
+
+  <!-- Floating Focus Timer -->
+  <aside class="timer-dock" id="timer-dock">
+    <div class="timer-top">
+      <span>⏱️ ĐỒNG HỒ TẬP TRUNG</span>
+      <button class="btn sm" id="btn-close-timer" type="button">✕</button>
+    </div>
+    <div class="timer-task-lbl" id="timer-task-lbl">Phiên học sâu Pomodoro (50 phút)</div>
+    <div class="timer-clock" id="timer-clock">50:00</div>
+    <div class="timer-presets">
+      <button class="btn sm" data-mins="25" type="button">25p</button>
+      <button class="btn sm" data-mins="30" type="button">30p (R1/R2)</button>
+      <button class="btn sm" data-mins="50" type="button">50p (Học sâu)</button>
+      <button class="btn sm" data-mins="60" type="button">60p (Thi thử)</button>
+    </div>
+    <div class="timer-controls">
+      <button class="btn primary" id="btn-timer-start" type="button">▶ Bắt đầu</button>
+      <button class="btn" id="btn-timer-reset" type="button">↺ Đặt lại</button>
+    </div>
+  </aside>
+
+  <!-- Red-Flag Modal -->
+  <div class="modal-backdrop" id="rf-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <span>🚩 Sổ Tay Câu Hỏi Khó / Hay Nhầm (Red-Flag Audit)</span>
+        <button class="btn sm" id="btn-close-rf" type="button">Đóng ✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:12.8px;color:var(--text-muted);">
+          Ghi lại các mã câu hỏi dài, nhiều số liệu hoặc dễ nhầm trong lúc học để tập trung xử lý dứt điểm vào ngày <strong>14/12 – 15/12</strong> trước kỳ thi <strong>16/12</strong>.
+        </div>
+        <form class="rf-form" id="rf-form">
+          <select class="rf-select" id="rf-course">
+            <option value="mkt">📘 MKT TMĐT</option>
+            <option value="qtcl">📗 QT Chiến lược</option>
+            <option value="qtdv">📙 QT Dịch vụ</option>
+          </select>
+          <input class="rf-input" type="text" id="rf-text" placeholder="VD: N3-C12 Lập ma trận TOWS 8 bước / N2-C10 Sơ đồ 9 mắt xích..." required />
+          <button class="btn primary" type="submit">+ Thêm câu</button>
+        </form>
+        <div class="rf-list" id="rf-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div class="modal-backdrop" id="backup-modal">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-head">
+        <span>💾 Sao Lưu &amp; Khôi Phục Tiến Độ Học Tập</span>
+        <button class="btn sm" id="btn-close-backup" type="button">Đóng ✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:13px;color:var(--text-soft);">
+          Toàn bộ trạng thái tick hoàn thành (bao gồm mốc nền 1/2 Ch.1 MKT &amp; Ch.1 QTCL), ghi chú từng ngày, ngày thi và danh sách câu khó được lưu tự động ngay trên trình duyệt này.
+        </div>
+        <div class="backup-actions-wrap" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn primary" id="btn-export-json" type="button">⬇️ Tải file Sao lưu (.json)</button>
+          <label class="btn" style="cursor:pointer;">
+            ⬆️ Nhập file (.json)
+            <input type="file" id="input-import-json" accept=".json" style="display:none;" />
+          </label>
+          <button class="btn flag-btn" id="btn-reset-all" type="button">🗑️ Đặt lại về mốc 29/11</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar (<= 768px) -->
+  <nav class="hub-mobile-bar" id="hub-mobile-bar" aria-label="Điều hướng nhanh trên điện thoại">
+    <button class="hmb-btn" id="hmb-today" type="button">
+      <span class="hmb-ic-wrap">🎯</span>
+      <span class="hmb-lbl">Hôm nay</span>
+    </button>
+    <button class="hmb-btn active" id="hmb-overview" type="button">
+      <span class="hmb-ic-wrap">📊</span>
+      <span class="hmb-lbl">Tổng quan</span>
+    </button>
+    <button class="hmb-btn" id="hmb-timer" type="button">
+      <span class="hmb-ic-wrap">⏱️<i class="hmb-live-dot" aria-hidden="true"></i></span>
+      <span class="hmb-lbl">Bấm giờ</span>
+    </button>
+    <button class="hmb-btn" id="hmb-rf" type="button">
+      <span class="hmb-ic-wrap">🚩<span class="hmb-badge" id="hmb-rf-count">0</span></span>
+      <span class="hmb-lbl">Câu khó</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const HUB_STORE_KEY = 'study_hub_3courses_17days_v3';
+    const PREV_KEYS = ['study_hub_3courses_17days_v2', 'study_hub_3courses_23days_v1'];
+    const DEFAULT_EXAM_ISO = '2026-12-16';
+
+    const COURSE_META = {
+      mkt: {
+        name: 'MKT TMĐT',
+        fullName: 'Marketing Thương mại điện tử',
+        url: './Marketing_TMDT/index.html',
+        totalHours: 25.75,
+        totalQuestions: 120,
+        chapters: ['Ch.1', 'Ch.2', 'Ch.3', 'Ch.4', 'Ch.5', 'Ch.6', 'Ch.7'],
+        extStoreKey: 'mkt_tmdt_mindmap_progress_v1',
+        extNodes: 330
+      },
+      qtcl: {
+        name: 'QT Chiến lược',
+        fullName: 'Quản trị Chiến lược',
+        url: './Quan_tri_chien_luoc/index.html',
+        totalHours: 22.25,
+        totalQuestions: 55,
+        chapters: ['Ch.1', 'Ch.2', 'Ch.3', 'Ch.4', 'Ch.5', 'Ch.6', 'Ch.7'],
+        extStoreKey: 'qtcl_mindmap_progress_v3',
+        extNodes: 263
+      },
+      qtdv: {
+        name: 'QT Dịch vụ',
+        fullName: 'Quản trị Dịch vụ',
+        url: './Quan_tri_dich_vu/index.html',
+        totalHours: 19.00,
+        totalQuestions: 43,
+        chapters: ['Ch.1', 'Ch.2', 'Ch.3', 'Ch.4', 'Ch.5', 'Ch.6'],
+        extStoreKey: 'qtdv_mindmap_progress_v1',
+        extNodes: 184
+      }
+    };
+
+    const PHASES_META = {
+      0: {
+        title: 'Mốc Nền Tảng Đã Tích Lũy (Trước 29/11/2026 · 15/218 câu)',
+        sub: 'Đã hoàn thành trọn Chương 1 QT Chiến lược (6 câu) và nửa đầu Chương 1 Marketing TMĐT (9/18 câu). Nửa sau Ch.1 MKT (9 câu) được xếp học ngay sáng 29/11.'
+      },
+      1: {
+        title: 'Giai đoạn 1 (CN 29/11 – T6 04/12 · 6 ngày · 22.5 giờ) — Chốt MKT Ch.1–2, Khai Thông QTDV Ch.1–3 (70%) & QTCL Ch.2–3',
+        sub: 'Mức vừa sức: Ngày thường 3.5h, Cuối tuần 5.0h. Hết 04/12 đạt 89/218 câu (40 MKT · 19 QTCL · 30 QTDV).'
+      },
+      2: {
+        title: 'Giai đoạn 2 (T7 05/12 – T5 10/12 · 6 ngày · 24.0 giờ) — Về Đích QTDV (06/12), MKT Ch.3–4 & Ma Trận QTCL Ch.4–5',
+        sub: 'Mục tiêu hết 10/12: Khóa sổ 100% Quản trị Dịch vụ (43/43 câu), đạt 76/120 câu MKT và 44/55 câu QTCL — tổng 165/218 câu (75.7%).'
+      },
+      3: {
+        title: 'Giai đoạn 3 (T6 11/12 – T3 15/12 · 5 ngày · 20.5 giờ) — Về Đích QTCL (11/12), Đủ 218 Câu (Trưa 13/12) & Thi Thử Điểm Rơi',
+        sub: 'Mục tiêu: Hoàn tất chương cuối trưa Chủ Nhật 13/12, dành trọn 2.5 ngày cuối giải đề bấm giờ N1+N2+N3 và giữ điểm rơi cho sáng 16/12.'
+      }
+    };
+
+    const BASELINE_DAY = {
+      day: 0, date: '2026-11-28', display: '<29/11', dow: 'Mốc Nền', weekend: false, phase: 0, isBaseline: true,
+      focus: 'Đã hoàn thành Chương 1 QTCL và nửa đầu Chương 1 MKT TMĐT (15/218 câu)',
+      tasks: [
+        { id: 'b0_t1', course: 'mkt', ch: 1, hours: 0, q: 9, kind: 'baseline', label: 'Đã xong 1/2 chương: MKT TMĐT — Chương 1 Phần A (mục 1.1 – 1.2.2 · 9/18 câu)', desc: 'Đã nắm khái niệm, bản chất, đặc điểm tương tác 2 chiều, lợi ích DN/NTD & các hoạt động chủ yếu của MKT TMĐT. (Nửa sau 9 câu học nốt sáng CN 29/11).' },
+        { id: 'b0_t2', course: 'qtcl', ch: 1, chComplete: true, hours: 0, q: 6, kind: 'baseline', label: 'Đã hoàn thành trọn vẹn: QT Chiến lược — Chương 1 Tổng quan QTCL (6/6 câu)', desc: 'Khái niệm chiến lược, 6 yếu tố cấu thành, 5 vai trò QTCL, 3 cấp chiến lược, SBU & 6 tiêu chí, O/T & S/W, mô hình 3 giai đoạn. (Ôn R1 ngày 30/11).' }
+      ]
+    };
+
+    // Exact 17-day comfortable sprint: 3.5h weekdays (12x3.5=42h) + 5.0h weekends (5x5.0=25h) = 67.00h (MKT 25.75h, QTCL 22.25h, QTDV 19.00h) & +203 new questions (+15 baseline = 218 total)
+    const SCHEDULE_DAYS = [
+      {
+        day: 1, date: '2026-11-29', display: '29/11', dow: 'Chủ Nhật', weekend: true, phase: 1,
+        focus: 'Chốt Trọn MKT Chương 1 + Khai Thông Môn QTDV (Ch.1 & Nửa Ch.2)',
+        tasks: [
+          { id: 'd1_t1', course: 'mkt', ch: 1, chComplete: true, hours: 1.5, q: 9, kind: 'study', label: 'Ca sáng: MKT TMĐT — Chương 1 Phần B (mục 1.2.3 – 1.3 · 9 câu còn lại)', desc: '6 cách DN truyền thống áp dụng (N1-C14, C16), kết hợp MKT ĐT & truyền thống (N1-C20), 4 nhân tố Pháp luật/Công nghệ/TTĐT + lướt lại nửa đầu Ch.1. Khóa sổ ✓ Ch.1 MKT (18 câu)!' },
+          { id: 'd1_t2', course: 'qtdv', ch: 1, chComplete: true, hours: 2.0, q: 5, kind: 'study', label: 'Ca chiều: QT Dịch vụ — Chương 1 Khái quát QTDV (28 nút · 5 câu)', desc: '3 góc độ tiếp cận, đặc điểm 4I & TMDV (N1-C1, N2-C1, N3-C1), Gói dịch vụ 4 phần (N2-C2), 6 Ma trận QTDV (N1-C2) + Chốt 2 Dịch vụ Tủ xuyên suốt (Vận chuyển HK & Y tế).' },
+          { id: 'd1_t3', course: 'qtdv', ch: 2, hours: 1.5, q: 4, kind: 'study', label: 'Ca tối nhẹ: QT Dịch vụ — Chương 2 Phần A: Nhân lực & NV tiếp xúc (4 câu)', desc: '7 đặc điểm lao động DV (N1-C3, N3-C2), phân biệt Nhân viên tiếp xúc vs Công nhân SX (N3-C3) & 6 nội dung tổ chức quản lý nhân lực DV (N1-C4).' }
+        ]
+      },
+      {
+        day: 2, date: '2026-11-30', display: '30/11', dow: 'Thứ Hai', weekend: false, phase: 1,
+        focus: 'Hoàn Tất QTDV Chương 2 + Mở MKT Chương 2 (Sơ Đồ Mua B2C & B2B)',
+        tasks: [
+          { id: 'd2_t1', course: 'qtdv', ch: 2, chComplete: true, hours: 1.0, q: 3, kind: 'study', label: 'Phiên 1: QT Dịch vụ — Chương 2 Phần B: Quản trị Vốn & CSVCKT (3 câu)', desc: 'Đặc điểm, nguồn vốn & quản lý vốn kinh doanh DV (N1-C5); vai trò, đặc điểm & quản lý CSVCKT dịch vụ (N1-C6, N2-C3). Hoàn tất Cụm D1 (12/43 câu QTDV)!' },
+          { id: 'd2_t2', course: 'mkt', ch: 2, hours: 2.0, q: 12, kind: 'study', label: 'Phiên 2: MKT TMĐT — Chương 2 Phần A (mục 2.1 – 2.2 · 12 câu)', desc: 'Thị trường ĐT, so sánh B2B vs B2C, mô hình hành vi mua (biến độc lập/can thiệp) & tập vẽ thuộc lòng sơ đồ quy trình mua trực tuyến B2C (N1-C32) + B2B (N2-C2).' },
+          { id: 'd2_t3', course: 'qtcl', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R1 — QT Chiến lược Chương 1 (6 câu đã học)', desc: 'Nhẩm 6 yếu tố cấu thành CL, 3 cấp CL, SBU & khóa chặt 5 con số neo Case VINMEC.' }
+        ]
+      },
+      {
+        day: 3, date: '2026-12-01', display: '01/12', dow: 'Thứ Ba', weekend: false, phase: 1,
+        focus: 'Khóa Sổ MKT Chương 2 (40/120 Câu) + Mở QTCL Chương 2',
+        tasks: [
+          { id: 'd3_t1', course: 'mkt', ch: 2, chComplete: true, hours: 2.0, q: 10, kind: 'study', label: 'Phiên 1: MKT TMĐT — Chương 2 Phần B: E-Loyalty, E-Trust & NCTTĐT (10 câu)', desc: 'Sự trung thành điện tử (E-Loyalty), Lòng tin KHĐT (E-Trust), quy trình 5 bước NCTTĐT, ưu/nhược khảo sát trực tuyến & hạn chế. Đạt 40/120 câu MKT!' },
+          { id: 'd3_t2', course: 'qtcl', ch: 2, hours: 1.0, q: 3, kind: 'study', label: 'Phiên 2: QT Chiến lược — Chương 2 Phần A: Tầm nhìn & SMKD (3 câu)', desc: 'Tầm nhìn chiến lược (3 vai trò, 4 yêu cầu - N1-C6) & Sứ mạng kinh doanh (5 vai trò, 9 nội dung bản tuyên bố SMKD - N1-C7, N2-C1).' },
+          { id: 'd3_t3', course: 'mkt', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R1 — MKT TMĐT Chương 1 (18 câu)', desc: 'Gấp màn hình, tự nhẩm nhánh chính và từ khóa cốt lõi của trọn bộ 18 câu N1 Chương 1.' }
+        ]
+      },
+      {
+        day: 4, date: '2026-12-02', display: '02/12', dow: 'Thứ Tư', weekend: false, phase: 1,
+        focus: 'Chốt QTCL Chương 2 + Đánh Chiếm Trọng Tâm QTDV Ch.3 (Phần A)',
+        tasks: [
+          { id: 'd4_t1', course: 'qtcl', ch: 2, chComplete: true, hours: 1.25, q: 3, kind: 'study', label: 'Phiên 1: QT Chiến lược — Chương 2 Phần B: Mục tiêu CL & Viết SMKD (3 câu)', desc: 'Thuyết đại diện, Stakeholders, 7 phân loại & 7 yêu cầu mục tiêu CL (N1-C8, N2-C2), CSR + Tập viết nháp bản tuyên bố SMKD chuẩn 9 yếu tố (N3-C2).' },
+          { id: 'd4_t2', course: 'qtdv', ch: 3, hours: 2.25, q: 9, kind: 'study', label: 'Phiên 2: QT Dịch vụ — Chương 3 Phần A: Cầu DV & Hệ thống hàng chờ (9 câu)', desc: 'Nhu cầu vs Cầu & thang 7 bậc, 8 đặc điểm cầu DV, sự cần thiết & tâm lý hàng chờ (BS-C2, N3-C5), 5 đặc điểm hệ thống xếp hàng & đề xuất 3 hình dạng hàng chờ (N3-C7).' }
+        ]
+      },
+      {
+        day: 5, date: '2026-12-03', display: '03/12', dow: 'Thứ Năm', weekend: false, phase: 1,
+        focus: 'Khóa Sổ 18 Câu QTDV Chương 3 (Đạt 70% Đề QTDV!) + Ôn Lặp R1',
+        tasks: [
+          { id: 'd5_t1', course: 'qtdv', ch: 3, chComplete: true, hours: 2.5, q: 9, kind: 'study', label: 'Phiên chính: QT Dịch vụ — Chương 3 Phần B: Quản lý Cầu & Hàng chờ (9 câu)', desc: 'Nghiên cứu mong đợi KH (N1-C10, N3-C8), biện pháp quản lý cầu hiện tại & tiềm năng (N3-C9), 7 biện pháp hàng chờ hiện & 5 biện pháp hàng chờ ẩn (N3-C10). Đạt 30/43 câu QTDV!' },
+          { id: 'd5_t2', course: 'qtdv', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R1 — QT Dịch vụ Cụm D1 (Ch.1–2 · 12 câu)', desc: 'Rà nhanh 4I, Gói dịch vụ, 6 ma trận QTDV, 7 đặc điểm LĐDV & vai trò nhân viên tiếp xúc.' },
+          { id: 'd5_t3', course: 'mkt', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R1 — MKT TMĐT Chương 2 (22 câu)', desc: 'Vẽ nhẩm sơ đồ mua B2C/B2B, các nhân tố E-Trust & quy trình 5 bước NCTTĐT.' }
+        ]
+      },
+      {
+        day: 6, date: '2026-12-04', display: '04/12', dow: 'Thứ Sáu', weekend: false, phase: 1,
+        focus: 'QT Chiến Lược Chương 3 — 5+1 Áp Lực Porter & Thực Hành Bảng EFAS',
+        tasks: [
+          { id: 'd6_t1', course: 'qtcl', ch: 3, hours: 2.25, q: 5, kind: 'study', label: 'Phiên 1: QT Chiến lược — Chương 3 Phần A: PEST & 5+1 Áp lực Porter (5 câu)', desc: 'Cấu trúc 2 tầng MT bên ngoài, 4 nhóm nhân tố vĩ mô PEST (N2-C4), 5 tiêu chí phân loại ngành (N1-C11) & Mô hình 5+1 lực lượng điều tiết cạnh tranh M. Porter (N2-C5, N3-C3).' },
+          { id: 'd6_t2', course: 'qtcl', ch: 3, chComplete: true, hours: 0.75, q: 2, kind: 'study', label: 'Phiên 2: Thực hành QT Chiến lược — Chương 3 Phần B: Lập bảng EFAS (2 câu)', desc: 'Thuộc 5 bước và tự tay kẻ bảng EFAS 10 nhân tố O & T (tổng độ quan trọng = 1.00) cho Case VINMEC (N1-C10, N3-C5).' },
+          { id: 'd6_t3', course: 'qtcl', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R1 — QT Chiến lược Chương 2', desc: 'Nhẩm lại Tầm nhìn, 9 nội dung bản tuyên bố SMKD & 7 yêu cầu mục tiêu chiến lược.' }
+        ]
+      },
+      {
+        day: 7, date: '2026-12-05', display: '05/12', dow: 'Thứ Bảy', weekend: true, phase: 2,
+        focus: 'QTCL Chương 4 (VRINE & Bảng IFAS) + QTDV Chương 4 (SERVQUAL)',
+        tasks: [
+          { id: 'd7_t1', course: 'qtcl', ch: 4, chComplete: true, hours: 2.75, q: 9, kind: 'study', label: 'Ca sáng: QT Chiến lược — Chương 4 MT bên trong, VRINE & Bảng IFAS (9 câu)', desc: 'Nguồn lực → Năng lực cốt lõi, Chuỗi giá trị, 4 tiêu chuẩn VRINE, 4 trụ cột LTCT, đánh giá NLCT tuyệt đối/tương đối & tự tay kẻ bảng IFAS 5 bước. Đạt 28/55 câu QTCL!' },
+          { id: 'd7_t2', course: 'qtdv', ch: 4, chComplete: true, hours: 2.25, q: 6, kind: 'study', label: 'Ca chiều: QT Dịch vụ — Chương 4 Cung ứng & Đo lường CLDV (6 câu)', desc: 'Đặc điểm cung ứng, 6 nội dung quản lý khả năng cung (N3-C11), Mô hình 5 lỗ hổng CLDV, 10 tiêu chí Parasuraman / 5 yếu tố SERVQUAL & thiết kế tiêu chí thực tế (N3-C12).' }
+        ]
+      },
+      {
+        day: 8, date: '2026-12-06', display: '06/12', dow: 'Chủ Nhật', weekend: true, phase: 2,
+        focus: '🎉 Về Đích Môn 1 (QTDV 43/43 Câu) + Mở MKT Chương 3 Truyền Thông',
+        tasks: [
+          { id: 'd8_t1', course: 'qtdv', ch: 5, chComplete: true, hours: 1.75, q: 4, kind: 'study', label: 'Ca sáng 1: QT Dịch vụ — Chương 5 CRM & Sơ đồ 9 mắt xích khiếu nại (4 câu)', desc: 'Bản chất, lợi ích & 3 phân hệ CRM (N1-C15); lợi ích xử lý phàn nàn, hành vi KH & vẽ thuộc lòng Sơ đồ 9 mắt xích xử lý đơn khiếu nại (N2-C10, N3-C13).' },
+          { id: 'd8_t2', course: 'qtdv', ch: 6, chComplete: true, hours: 1.25, q: 3, kind: 'study', label: 'Ca sáng 2: QT Dịch vụ — Chương 6 Chiến lược & Nhượng quyền DV (3 câu)', desc: 'Lợi ích nhượng quyền dịch vụ (N1-C17), 4 mô hình phát triển dịch vụ mới (N2-C11) & mục tiêu/nhiệm vụ CLDV (BS-C1). CHỐT 100% QUẢN TRỊ DỊCH VỤ (43/43 CÂU)!' },
+          { id: 'd8_t3', course: 'mkt', ch: 3, hours: 1.5, q: 8, kind: 'study', label: 'Ca chiều: MKT TMĐT — Chương 3 Phần A: POE & Quảng cáo trực tuyến (8 câu)', desc: 'Đặc điểm & vai trò truyền thông ĐT, mô hình POE, Owned Media & Quảng cáo trực tuyến (đặc điểm, ưu/nhược, ngữ cảnh, yêu cầu chiến dịch).' },
+          { id: 'd8_t4', course: 'qtdv', hours: 0.5, q: 0, kind: 'rev', label: 'Buổi tối: Ôn lặp R1 — QT Dịch vụ Chương 3 (18 câu trọng tâm)', desc: 'Nhẩm nhanh 8 đặc điểm cầu, 3 hình dạng hàng chờ, biện pháp quản lý cầu & hàng chờ.' }
+        ]
+      },
+      {
+        day: 9, date: '2026-12-07', display: '07/12', dow: 'Thứ Hai', weekend: false, phase: 2,
+        focus: 'Khóa Sổ MKT Chương 3 Truyền Thông Số (Đạt 60/120 Câu MKT)',
+        tasks: [
+          { id: 'd9_t1', course: 'mkt', ch: 3, chComplete: true, hours: 2.5, q: 12, kind: 'study', label: 'Phiên chính: MKT TMĐT — Chương 3 Phần B: SEM/SEO, e-PR, Direct & SMM (12 câu)', desc: 'Quảng cáo tìm kiếm SEM vs SEO, công cụ e-PR, Xúc tiến bán & dùng thử SP, Email/Mobile Marketing, Social Media (N3-C1) & IMC điện tử.' },
+          { id: 'd9_t2', course: 'qtcl', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R1 — QT Chiến lược Cụm C2 (Ch.3–4)', desc: 'Rà lại 5+1 áp lực Porter, tiêu chuẩn VRINE, 4 trụ cột LTCT & công thức bảng EFAS/IFAS.' },
+          { id: 'd9_t3', course: 'mkt', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R2 — MKT TMĐT Cụm M1 (Ch.1–2 · 40 câu)', desc: 'Duyệt nhanh 40 câu nền tảng & hành vi KHĐT để giữ trí nhớ dài hạn.' }
+        ]
+      },
+      {
+        day: 10, date: '2026-12-08', display: '08/12', dow: 'Thứ Ba', weekend: false, phase: 2,
+        focus: 'Khóa Sổ MKT Chương 4 — Chào Hàng Điện Tử & Thương Hiệu Số (76/120 Câu)',
+        tasks: [
+          { id: 'd10_t1', course: 'mkt', ch: 4, chComplete: true, hours: 3.0, q: 16, kind: 'study', label: 'Phiên chính: MKT TMĐT — Chương 4 Quản trị chào hàng điện tử (16 câu)', desc: 'Nguyên tắc & lợi ích chào hàng ĐT, tác động ICT tới thuộc tính SP, Thương hiệu ĐT & lưu ý đăng ký tên miền, CL SP mới/tái định vị/hợp tác TH/đa dạng hóa, Outsourcing & Multimedia.' },
+          { id: 'd10_t2', course: 'qtdv', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R1 — QT Dịch vụ Cụm D3 (Ch.4–6 · 13 câu)', desc: 'Nhẩm 5 lỗ hổng CLDV, 5 yếu tố SERVQUAL, sơ đồ 9 mắt xích khiếu nại & 4 mô hình DV mới.' }
+        ]
+      },
+      {
+        day: 11, date: '2026-12-09', display: '09/12', dow: 'Thứ Tư', weekend: false, phase: 2,
+        focus: 'Đỉnh Cao QT Chiến Lược Chương 5 (Phần A) + Vòng Lặp R2 Hai Môn',
+        tasks: [
+          { id: 'd11_t1', course: 'qtcl', ch: 5, hours: 2.5, q: 9, kind: 'study', label: 'Phiên chính: QT Chiến lược — Chương 5 Phần A: CL Công ty & Porter (9 câu)', desc: 'CL cấp công ty: Đa dạng hóa (liên quan, không liên quan, hàng ngang), Tích hợp (trước, sau, ngang), Cường độ Ansoff + 3 CL cạnh tranh M. Porter (Chi phí, Khác biệt hóa, Tập trung).' },
+          { id: 'd11_t2', course: 'qtcl', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R2 — QT Chiến lược Cụm C1 (Ch.1–2 · 12 câu)', desc: 'Ôn cách quãng 3 cấp CL, SBU, 9 nội dung SMKD & 7 yêu cầu mục tiêu chiến lược.' },
+          { id: 'd11_t3', course: 'qtdv', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R2 — QT Dịch vụ Cụm D1–D2 (Ch.1–3 · 30 câu)', desc: 'Duy trì phản xạ nhanh cho 30 câu nền tảng, nguồn lực & hệ thống hàng chờ QTDV.' }
+        ]
+      },
+      {
+        day: 12, date: '2026-12-10', display: '10/12', dow: 'Thứ Năm', weekend: false, phase: 2,
+        focus: 'Thực Hành Ma Trận BCG · TOWS · QSPM & Mô Hình 7S McKinsey',
+        tasks: [
+          { id: 'd12_t1', course: 'qtcl', ch: 5, chComplete: true, hours: 2.25, q: 5, kind: 'study', label: 'Phiên 1: Thực hành QTCL — Chương 5 Phần B: BCG, TOWS & QSPM (5 câu)', desc: 'Phân tích vị thế Ma trận BCG 4 ô (N3-C15), tự tay lập Ma trận TOWS 8 bước SO/WO/ST/WT (N1-C15, N3-C12) & nắm nguyên lý QSPM 6 bước. Hoàn tất 14 câu Ch.5!' },
+          { id: 'd12_t2', course: 'qtcl', ch: 6, hours: 0.75, q: 2, kind: 'study', label: 'Phiên 2: QT Chiến lược — Chương 6 Phần A: Bản chất & Mô hình 7S (2 câu)', desc: 'Phân biệt Hoạch định vs Thực thi chiến lược (N1-C18) & vận dụng Mô hình 7S của McKinsey (N3-C16).' },
+          { id: 'd12_t3', course: 'mkt', hours: 0.5, q: 0, kind: 'rev', label: 'Ôn lặp R1 — MKT TMĐT Cụm M2 (Ch.3–4 · 36 câu)', desc: 'Truy xuất nhanh POE, SEM/SEO, e-PR, Thương hiệu ĐT & các chiến lược chào hàng.' }
+        ]
+      },
+      {
+        day: 13, date: '2026-12-11', display: '11/12', dow: 'Thứ Sáu', weekend: false, phase: 3,
+        focus: '🎉 Về Đích Môn 2 — Khóa Sổ 100% Quản Trị Chiến Lược (55/55 Câu)',
+        tasks: [
+          { id: 'd13_t1', course: 'qtcl', ch: 6, chComplete: true, hours: 2.25, q: 7, kind: 'study', label: 'Phiên 1: QT Chiến lược — Chương 6 Phần B: Cấu trúc, VHDN & Lãnh đạo (7 câu)', desc: 'Mục tiêu ngắn hạn SMART, quan hệ CL – Chính sách & 4 nhóm chính sách, Quy hoạch nguồn lực, ưu/nhược 4 Cấu trúc tổ chức, VHDN & 3 phong cách lãnh đạo.' },
+          { id: 'd13_t2', course: 'qtcl', ch: 7, chComplete: true, hours: 1.25, q: 4, kind: 'study', label: 'Phiên 2: QT Chiến lược — Chương 7 Kiểm tra & Đánh giá CL (4 câu)', desc: '4 thời điểm đánh giá (N1-C21), Quy trình đánh giá 5 bước (N3-C18), 4 tiêu chí Rumelt (N2-C15), Khung đánh giá 3 hoạt động & BSC. CHỐT 100% QTCL (55/55 CÂU)!' }
+        ]
+      },
+      {
+        day: 14, date: '2026-12-12', display: '12/12', dow: 'Thứ Bảy', weekend: true, phase: 3,
+        focus: 'Cụm M3 — Quản Trị Định Giá (Ch.5) & Phân Phối TMĐT (Ch.6)',
+        tasks: [
+          { id: 'd14_t1', course: 'mkt', ch: 5, chComplete: true, hours: 2.5, q: 15, kind: 'study', label: 'Ca sáng: MKT TMĐT — Chương 5 Quản trị định giá TMĐT (15 câu)', desc: 'Quan điểm người mua (5 chi phí tiết kiệm) vs người bán, quyền thương lượng & tâm lý con số, áp lực GIẢM giá (N3-C2) & TĂNG giá (N3-C3), 4 cấu trúc & hiệu suất TT, Định giá Cố định / Biến đổi / Barter.' },
+          { id: 'd14_t2', course: 'mkt', ch: 6, chComplete: true, hours: 2.5, q: 16, kind: 'study', label: 'Ca chiều: MKT TMĐT — Chương 6 Quản trị phân phối TMĐT (16 câu)', desc: '4 đặc điểm & 5 loại kênh phân phối phổ biến tại VN, 3 nhóm vai trò (Giao dịch · Logistics · Hỗ trợ), công nghệ RFID (N3-C27), căn cứ chọn kênh, tuyển chọn & đánh giá TV kênh.' }
+        ]
+      },
+      {
+        day: 15, date: '2026-12-13', display: '13/12', dow: 'Chủ Nhật', weekend: true, phase: 3,
+        focus: '🏆 Sáng Chốt Đủ 218/218 Câu + Chiều Thi Thử Bấm Giờ R3 (QTCL & QTDV)',
+        tasks: [
+          { id: 'd15_t1', course: 'mkt', ch: 7, chComplete: true, hours: 2.25, q: 13, kind: 'study', label: 'Ca sáng: MKT TMĐT — Chương 7 Lập kế hoạch MKT điện tử (13 câu)', desc: 'Phân biệt Napkin Plan vs VC Plan, vẽ thuộc lòng Sơ đồ quy trình 6 bước lập kế hoạch MKT ĐT & mối liên hệ (N3-C34): SWOT ↔ Mục tiêu ↔ Chiến lược ↔ 5W1H ↔ Ngân sách ↔ Kiểm tra. ĐỦ 218/218 CÂU!' },
+          { id: 'd15_t2', course: 'qtcl', hours: 1.5, q: 0, kind: 'exam', label: 'Đầu chiều: Ôn R1 Cụm C3 & Thi thử R3 Quản trị Chiến lược (55 câu)', desc: 'Bấm giờ giải đề ngẫu nhiên (1 câu N1 + 1 câu N2 + 1 câu N3), tự tay kẻ nháp bảng EFAS/IFAS & TOWS/BCG.' },
+          { id: 'd15_t3', course: 'qtdv', hours: 1.25, q: 0, kind: 'exam', label: 'Cuối chiều: Tổng ôn R3 & Thi thử Quản trị Dịch vụ (43 câu)', desc: 'Bấm giờ giải đề theo barem 3đ - 3đ - 4đ xoáy sâu hàng chờ Ch.3, SERVQUAL Ch.4, khiếu nại Ch.5 & 2 Dịch vụ Tủ.' }
+        ]
+      },
+      {
+        day: 16, date: '2026-12-14', display: '14/12', dow: 'Thứ Hai', weekend: false, phase: 3,
+        focus: 'Thi Thử Bấm Giờ R3 Marketing TMĐT + Xóa Sạch Sổ Tay Câu Khó 3 Môn',
+        tasks: [
+          { id: 'd16_t1', course: 'mkt', hours: 2.25, q: 0, kind: 'exam', label: 'Phiên chính: Ôn R1 Cụm M3 & Thi thử R3 Marketing TMĐT (120 câu)', desc: 'Vẽ nháp 4 sơ đồ bắt buộc (B2C, B2B, 5 bước NCTTĐT, 6 bước Lập KH) + Bấm giờ giải đề ngẫu nhiên từ N1 · N2 · N3.' },
+          { id: 'd16_t2', course: 'mkt', hours: 0.5, q: 0, kind: 'rev', label: 'Xử lý dứt điểm Sổ tay Câu khó (🚩) — MKT TMĐT', desc: 'Đọc lại dàn ý và ví dụ thực tế của toàn bộ các câu đánh dấu Đỏ môn MKT TMĐT.' },
+          { id: 'd16_t3', course: 'qtcl', hours: 0.5, q: 0, kind: 'rev', label: 'Xử lý dứt điểm Sổ tay Câu khó (🚩) & Số liệu VINMEC — QT Chiến lược', desc: 'Rà lại các câu dễ nhầm giữa cấp công ty vs cấp kinh doanh và quy tắc chấm điểm ma trận.' },
+          { id: 'd16_t4', course: 'qtdv', hours: 0.25, q: 0, kind: 'rev', label: 'Xử lý dứt điểm Sổ tay Câu khó (🚩) — QT Dịch vụ', desc: 'Kiểm tra lần cuối sự khớp nối giữa lý thuyết và 2 Dịch vụ Tủ xuyên suốt.' }
+        ]
+      },
+      {
+        day: 17, date: '2026-12-15', display: '15/12', dow: 'Thứ Ba', weekend: false, phase: 3,
+        focus: '⚡ Sprint Điểm Rơi Đồng Đều 3 Môn (Đêm Trước Kỳ Thi 16/12/2026)',
+        tasks: [
+          { id: 'd17_t1', course: 'mkt', hours: 1.25, q: 0, kind: 'exam', label: 'Phiên 1 (1.25h): Tổng duyệt tốc độ Marketing TMĐT', desc: 'Lướt sơ đồ tổng quan + nhẩm từ khóa mở đầu và 1 ví dụ thực tế đắt giá nhất cho mỗi nhánh của 7 chương.' },
+          { id: 'd17_t2', course: 'qtcl', hours: 1.25, q: 0, kind: 'exam', label: 'Phiên 2 (1.25h): Tổng duyệt tốc độ Quản trị Chiến lược', desc: 'Lướt sơ đồ tổng quan + các bước lập EFAS, IFAS, TOWS, BCG, QSPM, 7S, Rumelt & 5 con số neo VINMEC.' },
+          { id: 'd17_t3', course: 'qtdv', hours: 1.0, q: 0, kind: 'exam', label: 'Phiên 3 (1.00h): Tổng duyệt tốc độ Quản trị Dịch vụ', desc: 'Lướt sơ đồ tổng quan + 4I, 6 ma trận, cầu & hàng chờ Ch.3, 5 lỗ hổng CLDV, SERVQUAL & 9 mắt xích khiếu nại. Nghỉ sớm giữ tinh thần minh mẫn cho sáng 16/12!' }
+        ]
+      }
+    ];
+
+    const ALL_DAYS = [BASELINE_DAY, ...SCHEDULE_DAYS];
+
+    // Load & Save State (migrating theme, redFlags, examDates from v2/v1)
+    function defaultState() {
+      return {
+        doneTasks: { b0_t1: true, b0_t2: true },
+        dayNotes: {},
+        examDates: { mkt: DEFAULT_EXAM_ISO, qtcl: DEFAULT_EXAM_ISO, qtdv: DEFAULT_EXAM_ISO },
+        redFlags: [],
+        theme: 'light'
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(HUB_STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            doneTasks: p.doneTasks || { b0_t1: true, b0_t2: true },
+            dayNotes: p.dayNotes || {},
+            examDates: {
+              mkt: (p.examDates && p.examDates.mkt) || DEFAULT_EXAM_ISO,
+              qtcl: (p.examDates && p.examDates.qtcl) || DEFAULT_EXAM_ISO,
+              qtdv: (p.examDates && p.examDates.qtdv) || DEFAULT_EXAM_ISO
+            },
+            redFlags: Array.isArray(p.redFlags) ? p.redFlags : [],
+            theme: p.theme === 'dark' ? 'dark' : 'light'
+          };
+        }
+        for (const k of PREV_KEYS) {
+          const legacyRaw = localStorage.getItem(k);
+          if (legacyRaw) {
+            const lp = JSON.parse(legacyRaw);
+            const migrated = defaultState();
+            if (lp.theme === 'dark') migrated.theme = 'dark';
+            if (Array.isArray(lp.redFlags) && lp.redFlags.length) migrated.redFlags = lp.redFlags;
+            if (lp.examDates) {
+              if (lp.examDates.mkt) migrated.examDates.mkt = lp.examDates.mkt;
+              if (lp.examDates.qtcl) migrated.examDates.qtcl = lp.examDates.qtcl;
+              if (lp.examDates.qtdv) migrated.examDates.qtdv = lp.examDates.qtdv;
+            }
+            return migrated;
+          }
+        }
+      } catch {}
+      return defaultState();
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(HUB_STORE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    }
+    applyTheme();
+
+    let activePhase = 'all';
+    let activeCourse = 'all';
+    let searchQuery = '';
+
+    function normVi(s) {
+      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function computeStats() {
+      let totalHrsDone = 0;
+      let totalTasks = 0;
+      let doneTasksCount = 0;
+      let totalQDone = 0;
+      let revTotal = 0;
+      let revDone = 0;
+      let fullDaysDone = 0;
+
+      const byCourse = {
+        mkt: { hrs: 0, q: 0, chTasks: {}, chDone: {} },
+        qtcl: { hrs: 0, q: 0, chTasks: {}, chDone: {} },
+        qtdv: { hrs: 0, q: 0, chTasks: {}, chDone: {} }
+      };
+
+      BASELINE_DAY.tasks.forEach(t => {
+        const isDone = !!state.doneTasks[t.id];
+        if (t.ch) {
+          byCourse[t.course].chTasks[t.ch] = (byCourse[t.course].chTasks[t.ch] || 0) + 1;
+          if (isDone) byCourse[t.course].chDone[t.ch] = (byCourse[t.course].chDone[t.ch] || 0) + 1;
+        }
+        if (isDone) {
+          totalQDone += t.q;
+          byCourse[t.course].q += t.q;
+        }
+      });
+
+      SCHEDULE_DAYS.forEach(d => {
+        let dayAllDone = true;
+        d.tasks.forEach(t => {
+          totalTasks++;
+          const isDone = !!state.doneTasks[t.id];
+          if (!isDone) dayAllDone = false;
+
+          if (t.kind === 'rev' || t.kind === 'exam') {
+            revTotal++;
+            if (isDone) revDone++;
+          }
+
+          if (t.ch) {
+            byCourse[t.course].chTasks[t.ch] = (byCourse[t.course].chTasks[t.ch] || 0) + 1;
+            if (isDone) {
+              byCourse[t.course].chDone[t.ch] = (byCourse[t.course].chDone[t.ch] || 0) + 1;
+            }
+          }
+
+          if (isDone) {
+            doneTasksCount++;
+            totalHrsDone += t.hours;
+            totalQDone += t.q;
+            byCourse[t.course].hrs += t.hours;
+            byCourse[t.course].q += t.q;
+          }
+        });
+        if (dayAllDone) fullDaysDone++;
+      });
+
+      let completedChapters = 0;
+      let partialChapters = 0;
+      ['mkt', 'qtcl', 'qtdv'].forEach(c => {
+        const chCount = COURSE_META[c].chapters.length;
+        for (let i = 1; i <= chCount; i++) {
+          const tot = byCourse[c].chTasks[i] || 0;
+          const dn = byCourse[c].chDone[i] || 0;
+          if (tot > 0 && dn === tot) completedChapters++;
+          else if (dn > 0 && dn < tot) partialChapters++;
+        }
+      });
+
+      return {
+        totalHrsDone,
+        totalTasks,
+        doneTasksCount,
+        totalQDone,
+        revTotal,
+        revDone,
+        fullDaysDone,
+        completedChapters,
+        partialChapters,
+        byCourse
+      };
+    }
+
+    function syncExternalMindmapProgress() {
+      ['mkt', 'qtcl', 'qtdv'].forEach(key => {
+        const meta = COURSE_META[key];
+        const hintEl = document.getElementById(`sync-${key}`);
+        try {
+          const raw = localStorage.getItem(meta.extStoreKey);
+          if (!raw) { hintEl.classList.remove('show'); return; }
+          const parsed = JSON.parse(raw);
+          const nodesCount = Object.keys(parsed.doneNodes || {}).length;
+          const examsCount = Object.keys(parsed.doneExams || {}).length;
+          const chsCount = Object.keys(parsed.doneChapters || {}).length;
+          if (nodesCount > 0 || examsCount > 0 || chsCount > 0) {
+            const parts = [];
+            if (chsCount > 0) parts.push(`${chsCount} chương`);
+            if (nodesCount > 0) parts.push(`${nodesCount}/${meta.extNodes} nút`);
+            if (examsCount > 0) parts.push(`${examsCount}/${meta.totalQuestions} câu thuộc`);
+            hintEl.textContent = `🔗 Đồng bộ từ Mindmap: Đã đánh dấu ${parts.join(' · ')}`;
+            hintEl.classList.add('show');
+          } else {
+            hintEl.classList.remove('show');
+          }
+        } catch {
+          hintEl.classList.remove('show');
+        }
+      });
+    }
+
+    function updateDashboard() {
+      const st = computeStats();
+      const todayIso = getTodayIso();
+
+      const todayMatch = SCHEDULE_DAYS.find(d => d.date === todayIso);
+      const pillEl = document.getElementById('live-date-pill');
+      if (todayMatch) {
+        pillEl.textContent = `🔥 Hôm nay: Ngày ${todayMatch.day}/17 (${todayMatch.dow}, ${todayMatch.display})`;
+      } else if (todayIso < '2026-11-29') {
+        pillEl.textContent = `🚀 Xuất phát CN 29/11 (Đã tích lũy ${st.totalQDone}/218 câu)`;
+      } else if (todayIso === '2026-12-16') {
+        pillEl.textContent = `🏆 Hôm nay 16/12 — Chúc bạn làm bài đạt điểm tối đa!`;
+      } else {
+        pillEl.textContent = `🏁 Đã qua mốc 15/12/2026 — Chúc bạn thi tốt!`;
+      }
+
+      // KPI 1: Hours (67.0h)
+      const hrsPct = Math.min(100, (st.totalHrsDone / 67.0) * 100);
+      document.getElementById('kpi-hours-done').textContent = st.totalHrsDone.toFixed(2).replace(/\.00$/, '.0').replace(/(\.\d)0$/, '$1');
+      document.getElementById('kpi-pct-txt').textContent = `${hrsPct.toFixed(1)}%`;
+      document.getElementById('kpi-hours-bar').style.width = `${hrsPct}%`;
+      document.getElementById('kpi-tasks-done').textContent = `${st.doneTasksCount} / ${st.totalTasks} phiên hoàn thành`;
+
+      let expectedHrs = 0;
+      SCHEDULE_DAYS.forEach(d => {
+        if (d.date < todayIso) {
+          d.tasks.forEach(t => { expectedHrs += t.hours; });
+        }
+      });
+      const paceEl = document.getElementById('kpi-pace-tag');
+      if (todayIso < '2026-11-29') {
+        paceEl.className = 'pace-tag pace-ahead';
+        paceEl.textContent = st.totalHrsDone > 0 ? `Học sớm +${st.totalHrsDone}h` : 'Sẵn sàng 29/11';
+      } else {
+        const delta = st.totalHrsDone - expectedHrs;
+        if (delta >= -0.5) {
+          paceEl.className = 'pace-tag pace-ahead';
+          paceEl.textContent = delta > 0.5 ? `Vượt +${delta.toFixed(1)}h` : 'Đúng tiến độ';
+        } else {
+          paceEl.className = 'pace-tag pace-behind';
+          paceEl.textContent = `Cần bù ${Math.abs(delta).toFixed(1)}h`;
+        }
+      }
+
+      // KPI 2: Questions & Chapters
+      const qPct = Math.min(100, (st.totalQDone / 218) * 100);
+      document.getElementById('kpi-q-done').textContent = st.totalQDone;
+      document.getElementById('kpi-q-pct').textContent = `${qPct.toFixed(1)}%`;
+      document.getElementById('kpi-q-bar').style.width = `${qPct}%`;
+      const partialSuffix = st.partialChapters > 0 ? ` (+${st.partialChapters} đang học)` : '';
+      document.getElementById('kpi-ch-done').textContent = `${st.completedChapters} / 20 chương xong${partialSuffix}`;
+
+      // KPI 3: Spaced Repetition
+      const revPct = st.revTotal ? Math.min(100, (st.revDone / st.revTotal) * 100) : 0;
+      document.getElementById('kpi-rev-done').textContent = st.revDone;
+      document.getElementById('kpi-rev-total').textContent = st.revTotal;
+      document.getElementById('kpi-rev-pct').textContent = `${revPct.toFixed(0)}%`;
+      document.getElementById('kpi-rev-bar').style.width = `${revPct}%`;
+
+      // KPI 4: Days & Countdown
+      const daysPct = (st.fullDaysDone / 17) * 100;
+      document.getElementById('kpi-days-done').textContent = `${st.fullDaysDone}/17 ngày`;
+      document.getElementById('kpi-days-bar').style.width = `${daysPct}%`;
+      const daysToExam = Math.max(0, Math.ceil((new Date('2026-12-16T00:00:00') - new Date(todayIso + 'T00:00:00')) / 86400000));
+      document.getElementById('kpi-countdown-num').textContent = daysToExam;
+      document.getElementById('kpi-countdown-unit').textContent = 'ngày tới Giờ G 16/12';
+
+      const msEl = document.getElementById('kpi-next-milestone');
+      if (st.totalQDone < 89) msEl.textContent = `Mốc GĐ 1 (04/12): ${st.totalQDone}/89 câu`;
+      else if (st.totalQDone < 166) msEl.textContent = `Mốc GĐ 2 (10/12): ${st.totalQDone}/166 câu`;
+      else if (st.totalQDone < 218) msEl.textContent = `Mốc khóa sổ (13/12): ${st.totalQDone}/218 câu`;
+      else msEl.textContent = `🏆 Đã đủ 218/218 câu — Tập trung R3!`;
+
+      // 3 Course Cards
+      ['mkt', 'qtcl', 'qtdv'].forEach(c => {
+        const meta = COURSE_META[c];
+        const cd = st.byCourse[c];
+        const pct = Math.min(100, (cd.hrs / meta.totalHours) * 100);
+        document.getElementById(`c-${c}-hrs`).textContent = cd.hrs.toFixed(2).replace(/\.00$/, '.0').replace(/(\.\d)0$/, '$1');
+        document.getElementById(`c-${c}-q`).textContent = cd.q;
+        document.getElementById(`c-${c}-bar`).style.width = `${pct}%`;
+
+        const pillsWrap = document.getElementById(`pills-${c}`);
+        pillsWrap.innerHTML = meta.chapters.map((lbl, idx) => {
+          const chNum = idx + 1;
+          const tot = cd.chTasks[chNum] || 0;
+          const dn = cd.chDone[chNum] || 0;
+          let cls = '';
+          let icon = '○';
+          if (dn > 0 && dn < tot) { cls = 'partial'; icon = '◐'; }
+          else if (tot > 0 && dn === tot) { cls = 'done'; icon = '✓'; }
+          return `<span class="ch-pill ${cls}">${icon} ${lbl}</span>`;
+        }).join('');
+
+        const inputEl = document.getElementById(`exam-date-${c}`);
+        const cdSpan = document.getElementById(`exam-cd-${c}`);
+        const savedDate = state.examDates[c] || DEFAULT_EXAM_ISO;
+        if (inputEl.value !== savedDate) inputEl.value = savedDate;
+        if (savedDate) {
+          const diff = Math.ceil((new Date(savedDate + 'T00:00:00') - new Date(todayIso + 'T00:00:00')) / 86400000);
+          cdSpan.textContent = diff > 0 ? `(Còn ${diff} ngày)` : (diff === 0 ? '(Thi hôm nay!)' : '(Đã thi)');
+          cdSpan.style.color = diff <= 5 && diff >= 0 ? 'var(--rose)' : 'var(--qtcl)';
+        } else {
+          cdSpan.textContent = '';
+        }
+      });
+
+      // Heatmap
+      const hmEl = document.getElementById('heatmap-strip');
+      const baseQ = BASELINE_DAY.tasks.reduce((s, t) => s + (state.doneTasks[t.id] ? t.q : 0), 0);
+      const baseDoneCount = BASELINE_DAY.tasks.filter(t => !!state.doneTasks[t.id]).length;
+      const basePct = Math.round((baseDoneCount / BASELINE_DAY.tasks.length) * 100);
+      const baseCls = basePct === 100 ? 'done' : (basePct > 0 ? 'partial' : '');
+
+      const baseCellHtml = `
+        <div class="hm-cell ${baseCls}" data-jump-day="0" title="Mốc nền trước 29/11: 1/2 Ch.1 MKT + Trọn Ch.1 QTCL (${baseQ} câu)">
+          <span class="hm-dow">NỀN</span>
+          <span class="hm-date">&lt;29/11</span>
+          <span class="hm-pct">${basePct === 100 ? '✓ ' + baseQ + 'c' : basePct + '%'}</span>
+        </div>
+      `;
+
+      const daysCellsHtml = SCHEDULE_DAYS.map(d => {
+        const total = d.tasks.reduce((a, t) => a + t.hours, 0);
+        const done = d.tasks.reduce((a, t) => a + (state.doneTasks[t.id] ? t.hours : 0), 0);
+        const pct = Math.round((done / total) * 100);
+        let cls = d.weekend ? 'weekend' : '';
+        if (pct === 100) cls += ' done';
+        else if (pct > 0) cls += ' partial';
+        if (d.date === todayIso) cls += ' is-today';
+        const shortDow = d.dow === 'Chủ Nhật' ? 'CN' : d.dow.replace('Thứ ', 'T').replace('Hai', '2').replace('Ba', '3').replace('Tư', '4').replace('Năm', '5').replace('Sáu', '6').replace('Bảy', '7');
+        return `
+          <div class="hm-cell ${cls}" data-jump-day="${d.day}" title="Ngày ${d.day}/17 (${d.dow} ${d.display}): ${done}/${total}h (${pct}%)">
+            <span class="hm-dow">${shortDow}</span>
+            <span class="hm-date">${d.display}</span>
+            <span class="hm-pct">${pct === 100 ? '✓' : pct + '%'}</span>
+          </div>
+        `;
+      }).join('');
+
+      hmEl.innerHTML = baseCellHtml + daysCellsHtml;
+
+      hmEl.querySelectorAll('[data-jump-day]').forEach(cell => {
+        cell.addEventListener('click', () => {
+          const dayNum = Number(cell.getAttribute('data-jump-day'));
+          jumpToDay(dayNum);
+        });
+      });
+
+      const unresolvedFlags = state.redFlags.filter(f => !f.resolved).length;
+      document.getElementById('rf-count').textContent = unresolvedFlags;
+      const hmbRfCountEl = document.getElementById('hmb-rf-count');
+      if (hmbRfCountEl) {
+        hmbRfCountEl.textContent = unresolvedFlags;
+        hmbRfCountEl.classList.toggle('has-items', unresolvedFlags > 0);
+      }
+
+      syncExternalMindmapProgress();
+    }
+
+    function renderSchedule() {
+      const container = document.getElementById('days-container');
+      const todayIso = getTodayIso();
+      const qNorm = normVi(searchQuery.trim());
+
+      let html = '';
+      let lastPhase = null;
+      let visibleCount = 0;
+
+      ALL_DAYS.forEach(d => {
+        if (activePhase !== 'all' && String(d.phase) !== activePhase) return;
+
+        const matchingTasks = d.tasks.filter(t => {
+          if (activeCourse === 'incomplete' && state.doneTasks[t.id]) return false;
+          if (['mkt', 'qtcl', 'qtdv'].includes(activeCourse) && t.course !== activeCourse) return false;
+          if (qNorm) {
+            const hay = normVi(`${d.display} ${d.dow} ${d.focus} ${t.label} ${t.desc} ${COURSE_META[t.course].fullName}`);
+            if (!hay.includes(qNorm)) return false;
+          }
+          return true;
+        });
+
+        if (matchingTasks.length === 0) return;
+        visibleCount++;
+
+        if (d.phase !== lastPhase) {
+          lastPhase = d.phase;
+          const pm = PHASES_META[d.phase];
+          let badgeTxt = '';
+          if (d.phase === 0) {
+            const bQ = BASELINE_DAY.tasks.reduce((s, t) => s + (state.doneTasks[t.id] ? t.q : 0), 0);
+            badgeTxt = `Đã tích lũy ${bQ} / 15 câu`;
+          } else {
+            const phaseDays = SCHEDULE_DAYS.filter(x => x.phase === d.phase);
+            const phaseTotHrs = phaseDays.reduce((acc, x) => acc + x.tasks.reduce((s, t) => s + t.hours, 0), 0);
+            const phaseDoneHrs = phaseDays.reduce((acc, x) => acc + x.tasks.reduce((s, t) => s + (state.doneTasks[t.id] ? t.hours : 0), 0), 0);
+            badgeTxt = `Đã xong ${phaseDoneHrs.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')} / ${phaseTotHrs}h`;
+          }
+          html += `
+            <div class="sprint-header ${d.phase === 0 ? 'baseline-sprint' : ''}">
+              <div>
+                <h2>${escapeHtml(pm.title)}</h2>
+                <p>${escapeHtml(pm.sub)}</p>
+              </div>
+              <span class="sprint-badge">${badgeTxt}</span>
+            </div>
+          `;
+        }
+
+        const dayTotalHrs = d.tasks.reduce((s, t) => s + t.hours, 0);
+        const dayDoneHrs = d.tasks.reduce((s, t) => s + (state.doneTasks[t.id] ? t.hours : 0), 0);
+        const allDayDone = d.tasks.every(t => !!state.doneTasks[t.id]);
+        const isToday = !d.isBaseline && d.date === todayIso;
+        const noteVal = state.dayNotes[d.day] || '';
+
+        const dayNumBadge = d.isBaseline ? 'Mốc Nền' : `Ngày ${d.day}/17`;
+        const dayTitleTxt = d.isBaseline ? 'Trước 29/11/2026' : `${d.dow}, ${d.display}/2026`;
+        const hoursSummaryTxt = d.isBaseline
+          ? `${d.tasks.filter(t => state.doneTasks[t.id]).length}/${d.tasks.length} mục nền`
+          : `${dayDoneHrs.toFixed(2).replace(/\.00$/, '.0').replace(/(\.\d)0$/, '$1')} / ${dayTotalHrs}h`;
+
+        html += `
+          <article class="day-card ${isToday ? 'is-today' : ''} ${allDayDone ? 'day-complete' : ''}" id="day-card-${d.day}">
+            <div class="day-head">
+              <div class="day-head-left">
+                <span class="day-num">${dayNumBadge}</span>
+                <span class="day-date-title">${dayTitleTxt}</span>
+                ${isToday ? '<span class="today-badge">HÔM NAY</span>' : ''}
+                ${d.weekend ? '<span class="wknd-tag">Cuối tuần · 5.0h</span>' : (!d.isBaseline ? '<span class="t-badge type-study">Ngày thường · 3.5h</span>' : '')}
+                <span class="day-focus-label">— ${escapeHtml(d.focus)}</span>
+              </div>
+              <div class="day-head-right">
+                <span class="day-hours-pill">${hoursSummaryTxt}</span>
+                <button class="btn sm ${allDayDone ? '' : 'primary'}" data-toggle-day="${d.day}" type="button">
+                  ${allDayDone ? '↺ Bỏ chọn' : '✓ Xong cả ngày'}
+                </button>
+              </div>
+            </div>
+
+            <div class="tasks-wrap">
+              ${matchingTasks.map(t => {
+                const isDone = !!state.doneTasks[t.id];
+                const cMeta = COURSE_META[t.course];
+                let kindBadge = '<span class="t-badge type-study">📖 Học sâu theo cụm</span>';
+                if (t.kind === 'rev') kindBadge = '<span class="t-badge type-rev">🔁 Ôn lặp chống quên</span>';
+                else if (t.kind === 'exam') kindBadge = '<span class="t-badge type-exam">⚡ Tổng ôn &amp; Thi thử</span>';
+                else if (t.kind === 'baseline') kindBadge = '<span class="t-badge type-base">✓ Đã tích lũy trước 29/11</span>';
+
+                const mins = Math.round(t.hours * 60);
+                const hrsBadge = t.kind === 'baseline'
+                  ? ''
+                  : `<span class="t-hours">⏱️ ${t.hours}h (${mins}p)</span>`;
+                const qBadge = t.q > 0 ? `<span class="t-qcount">🎯 +${t.q} câu đề cương</span>` : '';
+
+                return `
+                  <div class="task-row ${isDone ? 'done' : ''}" data-task-row="${t.id}">
+                    <button class="task-check" data-check-task="${t.id}" type="button" aria-label="Đánh dấu hoàn thành">✓</button>
+                    <div class="task-body">
+                      <div class="task-tags">
+                        <span class="t-badge ${t.course}">${cMeta.name}</span>
+                        ${kindBadge}
+                        ${hrsBadge}
+                        ${qBadge}
+                      </div>
+                      <div class="task-title">${escapeHtml(t.label)}</div>
+                      <div class="task-desc">${escapeHtml(t.desc)}</div>
+                    </div>
+                    <div class="task-actions">
+                      ${mins > 0 ? `<button class="btn sm" data-start-timer="${mins}" data-timer-title="${escapeHtml(t.label)}" type="button" title="Nạp phiên này vào đồng hồ bấm giờ">▶ ${mins}p</button>` : ''}
+                      <a class="btn sm ${t.course}-link" href="${cMeta.url}" target="_blank" rel="noopener">Mindmap ↗</a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="day-note-bar">
+              <input class="day-note-input" type="text" data-day-note="${d.day}" value="${escapeHtml(noteVal)}" placeholder="📝 Ghi chú ${d.isBaseline ? 'Mốc nền tảng' : 'Ngày ' + d.day} (VD: Đã chốt xong nửa sau Ch.1 MKT...)" />
+            </div>
+          </article>
+        `;
+      });
+
+      if (visibleCount === 0) {
+        html = `<div class="empty-state">Không tìm thấy phiên học nào khớp bộ lọc hiện tại. Hãy bấm "Tất cả (Nền + 17 ngày)" hoặc xóa từ khóa tìm kiếm.</div>`;
+      }
+
+      container.innerHTML = html;
+
+      container.querySelectorAll('[data-check-task]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tid = btn.getAttribute('data-check-task');
+          if (state.doneTasks[tid]) delete state.doneTasks[tid];
+          else state.doneTasks[tid] = true;
+          saveState();
+          updateDashboard();
+          renderSchedule();
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-day]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dayNum = Number(btn.getAttribute('data-toggle-day'));
+          const dayObj = ALL_DAYS.find(x => x.day === dayNum);
+          if (!dayObj) return;
+          const allDone = dayObj.tasks.every(t => !!state.doneTasks[t.id]);
+          dayObj.tasks.forEach(t => {
+            if (allDone) delete state.doneTasks[t.id];
+            else state.doneTasks[t.id] = true;
+          });
+          saveState();
+          updateDashboard();
+          renderSchedule();
+          showToast(allDone ? `Đã bỏ đánh dấu ${dayNum === 0 ? 'Mốc Nền' : 'Ngày ' + dayNum}` : `🎉 Tuyệt vời! Đã hoàn thành trọn vẹn ${dayNum === 0 ? 'Mốc Nền' : 'Ngày ' + dayNum + '/17'}!`);
+        });
+      });
+
+      container.querySelectorAll('[data-day-note]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const dayNum = inp.getAttribute('data-day-note');
+          state.dayNotes[dayNum] = inp.value;
+          saveState();
+          showToast(`Đã lưu ghi chú ${dayNum === '0' ? 'Mốc Nền' : 'Ngày ' + dayNum}`);
+        });
+      });
+
+      container.querySelectorAll('[data-start-timer]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mins = Number(btn.getAttribute('data-start-timer'));
+          const title = btn.getAttribute('data-timer-title');
+          loadCustomTimer(mins, title);
+        });
+      });
+    }
+
+    function jumpToDay(dayNum) {
+      let el = document.getElementById(`day-card-${dayNum}`);
+      if (!el) {
+        activePhase = 'all';
+        activeCourse = 'all';
+        searchQuery = '';
+        document.getElementById('search-input').value = '';
+        document.querySelectorAll('#phase-filters .chip').forEach(c => c.classList.toggle('active', c.dataset.phase === 'all'));
+        document.querySelectorAll('#course-filters .chip').forEach(c => c.classList.toggle('active', c.dataset.course === 'all'));
+        renderSchedule();
+        el = document.getElementById(`day-card-${dayNum}`);
+      }
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function scrollChipIntoStrip(btn) {
+      const strip = btn && btn.parentElement;
+      if (!strip || window.innerWidth > 768) return;
+      const left = btn.offsetLeft - (strip.clientWidth / 2) + (btn.offsetWidth / 2);
+      strip.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('#phase-filters .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePhase = btn.dataset.phase;
+        document.querySelectorAll('#phase-filters .chip').forEach(b => b.classList.toggle('active', b === btn));
+        scrollChipIntoStrip(btn);
+        renderSchedule();
+      });
+    });
+
+    document.querySelectorAll('#course-filters .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCourse = btn.dataset.course;
+        document.querySelectorAll('#course-filters .chip').forEach(b => b.classList.toggle('active', b === btn));
+        scrollChipIntoStrip(btn);
+        renderSchedule();
+      });
+    });
+
+    const searchInputEl = document.getElementById('search-input');
+    searchInputEl.addEventListener('input', () => {
+      searchQuery = searchInputEl.value;
+      renderSchedule();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputEl.focus();
+        searchInputEl.select();
+      } else if (e.key === 'Escape') {
+        document.getElementById('rf-modal').classList.remove('open');
+        document.getElementById('backup-modal').classList.remove('open');
+        syncMobileActionStates();
+      }
+    });
+
+    document.querySelectorAll('[data-exam-course]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const c = inp.getAttribute('data-exam-course');
+        state.examDates[c] = inp.value || DEFAULT_EXAM_ISO;
+        saveState();
+        updateDashboard();
+        showToast('Đã cập nhật ngày thi!');
+      });
+    });
+
+    function setMobileNavFocus(which) {
+      const btnToday = document.getElementById('hmb-today');
+      const btnOverview = document.getElementById('hmb-overview');
+      if (!btnToday || !btnOverview) return;
+      btnToday.classList.toggle('active', which === 'today');
+      btnOverview.classList.toggle('active', which === 'overview');
+    }
+
+    function jumpToTodayCard() {
+      const todayIso = getTodayIso();
+      const found = SCHEDULE_DAYS.find(d => d.date === todayIso);
+      if (found) {
+        jumpToDay(found.day);
+      } else if (todayIso < '2026-11-29') {
+        jumpToDay(1);
+      } else {
+        jumpToDay(17);
+      }
+      setMobileNavFocus('today');
+    }
+
+    document.getElementById('btn-jump-today').addEventListener('click', jumpToTodayCard);
+    document.getElementById('hmb-today').addEventListener('click', jumpToTodayCard);
+    document.getElementById('hmb-overview').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setMobileNavFocus('overview');
+    });
+
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth > 768) return;
+      const daysEl = document.getElementById('days-container');
+      if (!daysEl) return;
+      const rect = daysEl.getBoundingClientRect();
+      setMobileNavFocus(rect.top <= 220 ? 'today' : 'overview');
+    }, { passive: true });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    // Focus Timer
+    let timerSeconds = 50 * 60;
+    let timerInitial = 50 * 60;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    function syncMobileActionStates() {
+      const hmbTimer = document.getElementById('hmb-timer');
+      const timerDock = document.getElementById('timer-dock');
+      if (hmbTimer && timerDock) {
+        const dockOpen = timerDock.classList.contains('open');
+        hmbTimer.classList.toggle('active', timerRunning);
+        hmbTimer.classList.toggle('is-running', timerRunning);
+        hmbTimer.classList.toggle('dock-open', dockOpen);
+      }
+      const hmbRf = document.getElementById('hmb-rf');
+      const rfModal = document.getElementById('rf-modal');
+      if (hmbRf && rfModal) {
+        hmbRf.classList.toggle('dock-open', rfModal.classList.contains('open'));
+      }
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 0.5);
+        });
+      } catch {}
+    }
+
+    function renderTimer() {
+      document.getElementById('timer-clock').textContent = formatClock(timerSeconds);
+      document.getElementById('btn-timer-start').textContent = timerRunning ? '⏸ Tạm dừng' : '▶ Bắt đầu';
+      syncMobileActionStates();
+    }
+
+    function loadCustomTimer(mins, title) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerInitial = mins * 60;
+      timerSeconds = timerInitial;
+      document.getElementById('timer-task-lbl').textContent = title || `Phiên tập trung (${mins} phút)`;
+      document.getElementById('timer-dock').classList.add('open');
+      renderTimer();
+    }
+
+    function toggleTimerDock() {
+      document.getElementById('timer-dock').classList.toggle('open');
+      syncMobileActionStates();
+    }
+
+    document.getElementById('btn-toggle-timer').addEventListener('click', toggleTimerDock);
+    document.getElementById('hmb-timer').addEventListener('click', toggleTimerDock);
+    document.getElementById('btn-close-timer').addEventListener('click', () => {
+      document.getElementById('timer-dock').classList.remove('open');
+      syncMobileActionStates();
+    });
+
+    document.querySelectorAll('[data-mins]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = Number(btn.getAttribute('data-mins'));
+        loadCustomTimer(m, `Phiên tập trung (${m} phút)`);
+      });
+    });
+
+    document.getElementById('btn-timer-start').addEventListener('click', () => {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            renderTimer();
+            playChime();
+            showToast('🔔 Đã hoàn thành phiên tập trung! Hãy nghỉ giải lao 5–10 phút nhé.');
+          }
+        }, 1000);
+      }
+      renderTimer();
+    });
+
+    document.getElementById('btn-timer-reset').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = timerInitial;
+      renderTimer();
+    });
+
+    // Red-Flag Vault
+    function renderRedFlags() {
+      const listEl = document.getElementById('rf-list');
+      if (state.redFlags.length === 0) {
+        listEl.innerHTML = `<div class="empty-state" style="padding:18px;">Chưa có câu hỏi khó nào được đánh dấu.</div>`;
+        return;
+      }
+      listEl.innerHTML = state.redFlags.map((rf, idx) => `
+        <div class="rf-item ${rf.resolved ? 'resolved' : ''}">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+            <span class="t-badge ${rf.course}" style="flex-shrink:0;">${COURSE_META[rf.course].name}</span>
+            <span style="min-width:0;overflow-wrap:anywhere;">${escapeHtml(rf.text)}</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button class="btn sm" data-rf-toggle="${idx}" type="button">${rf.resolved ? '↺ Mở lại' : '✓ Đã thuộc'}</button>
+            <button class="btn sm" data-rf-del="${idx}" type="button">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-rf-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-rf-toggle'));
+          state.redFlags[i].resolved = !state.redFlags[i].resolved;
+          saveState();
+          renderRedFlags();
+          updateDashboard();
+        });
+      });
+      listEl.querySelectorAll('[data-rf-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-rf-del'));
+          state.redFlags.splice(i, 1);
+          saveState();
+          renderRedFlags();
+          updateDashboard();
+        });
+      });
+    }
+
+    document.getElementById('btn-open-rf').addEventListener('click', () => {
+      renderRedFlags();
+      document.getElementById('rf-modal').classList.add('open');
+      syncMobileActionStates();
+    });
+    document.getElementById('hmb-rf').addEventListener('click', () => {
+      const rfModal = document.getElementById('rf-modal');
+      if (rfModal.classList.contains('open')) {
+        rfModal.classList.remove('open');
+      } else {
+        document.getElementById('backup-modal').classList.remove('open');
+        renderRedFlags();
+        rfModal.classList.add('open');
+      }
+      syncMobileActionStates();
+    });
+    document.getElementById('btn-close-rf').addEventListener('click', () => {
+      document.getElementById('rf-modal').classList.remove('open');
+      syncMobileActionStates();
+    });
+    document.getElementById('rf-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const course = document.getElementById('rf-course').value;
+      const text = document.getElementById('rf-text').value.trim();
+      if (!text) return;
+      state.redFlags.unshift({ course, text, resolved: false });
+      document.getElementById('rf-text').value = '';
+      saveState();
+      renderRedFlags();
+      updateDashboard();
+      showToast('Đã thêm vào Sổ tay Câu khó!');
+    });
+
+    // Backup / Restore
+    document.getElementById('btn-backup').addEventListener('click', () => {
+      document.getElementById('backup-modal').classList.add('open');
+    });
+    document.getElementById('btn-close-backup').addEventListener('click', () => {
+      document.getElementById('backup-modal').classList.remove('open');
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `tien-do-on-thi-17ngay-${getTodayIso()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Đã tải file sao lưu tiến độ (.json)!');
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = {
+            doneTasks: parsed.doneTasks || { b0_t1: true, b0_t2: true },
+            dayNotes: parsed.dayNotes || {},
+            examDates: {
+              mkt: (parsed.examDates && parsed.examDates.mkt) || DEFAULT_EXAM_ISO,
+              qtcl: (parsed.examDates && parsed.examDates.qtcl) || DEFAULT_EXAM_ISO,
+              qtdv: (parsed.examDates && parsed.examDates.qtdv) || DEFAULT_EXAM_ISO
+            },
+            redFlags: Array.isArray(parsed.redFlags) ? parsed.redFlags : [],
+            theme: parsed.theme === 'dark' ? 'dark' : 'light'
+          };
+          saveState();
+          applyTheme();
+          updateDashboard();
+          renderSchedule();
+          document.getElementById('backup-modal').classList.remove('open');
+          showToast('Đã khôi phục tiến độ học tập thành công!');
+        } catch {
+          showToast('File JSON không hợp lệ.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      if (!confirm('Đặt lại tiến độ 17 ngày về 0% (vẫn giữ mốc nền đã xong 1/2 Ch.1 MKT & Ch.1 QTCL)?')) return;
+      state = defaultState();
+      saveState();
+      applyTheme();
+      updateDashboard();
+      renderSchedule();
+      document.getElementById('backup-modal').classList.remove('open');
+      showToast('Đã đặt lại về điểm xuất phát ngày 29/11 (15/218 câu).');
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(bd => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) {
+          bd.classList.remove('open');
+          syncMobileActionStates();
+        }
+      });
+    });
+
+    function centerHeatmapActiveCell() {
+      if (window.innerWidth > 768) return;
+      const hmEl = document.getElementById('heatmap-strip');
+      if (!hmEl) return;
+      const todayIso = getTodayIso();
+      let targetCell = hmEl.querySelector('.hm-cell.is-today');
+      if (!targetCell) {
+        targetCell = hmEl.querySelector(todayIso < '2026-11-29' ? '[data-jump-day="1"]' : '[data-jump-day="17"]');
+      }
+      if (!targetCell) return;
+      const targetLeft = targetCell.offsetLeft - (hmEl.clientWidth / 2) + (targetCell.offsetWidth / 2);
+      hmEl.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+
+    window.addEventListener('focus', syncExternalMindmapProgress);
+    window.addEventListener('storage', syncExternalMindmapProgress);
+
+    updateDashboard();
+    renderSchedule();
+    syncMobileActionStates();
+    requestAnimationFrame(() => centerHeatmapActiveCell());
+  </script>
+</body>
+</html>

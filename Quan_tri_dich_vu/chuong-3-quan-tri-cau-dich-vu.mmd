@@ -1,0 +1,44 @@
+flowchart LR
+    classDef root fill:#0f172a,stroke:#0f172a,color:#ffffff,stroke-width:2px,font-weight:bold
+    classDef b0 fill:#eef2ff,stroke:#4f46e5,color:#312e81,stroke-width:1.6px,font-weight:bold
+    classDef l0 fill:#ffffff,stroke:#4f46e5,color:#1e293b,stroke-width:1px
+    classDef b1 fill:#ecfdf5,stroke:#10b981,color:#065f46,stroke-width:1.6px,font-weight:bold
+    classDef l1 fill:#ffffff,stroke:#10b981,color:#1e293b,stroke-width:1px
+    classDef b2 fill:#fffbeb,stroke:#f59e0b,color:#78350f,stroke-width:1.6px,font-weight:bold
+    classDef l2 fill:#ffffff,stroke:#f59e0b,color:#1e293b,stroke-width:1px
+    classDef b3 fill:#f5f3ff,stroke:#8b5cf6,color:#4c1d95,stroke-width:1.6px,font-weight:bold
+    classDef l3 fill:#ffffff,stroke:#8b5cf6,color:#1e293b,stroke-width:1px
+    classDef b4 fill:#fff1f2,stroke:#f43f5e,color:#881337,stroke-width:1.6px,font-weight:bold
+    classDef l4 fill:#ffffff,stroke:#f43f5e,color:#1e293b,stroke-width:1px
+    classDef b5 fill:#ecfeff,stroke:#06b6d4,color:#155e75,stroke-width:1.6px,font-weight:bold
+    classDef l5 fill:#ffffff,stroke:#06b6d4,color:#1e293b,stroke-width:1px
+    classDef b6 fill:#fdf4ff,stroke:#d946ef,color:#701a75,stroke-width:1.6px,font-weight:bold
+    classDef l6 fill:#ffffff,stroke:#d946ef,color:#1e293b,stroke-width:1px
+    classDef b7 fill:#f0fdf4,stroke:#16a34a,color:#14532d,stroke-width:1.6px,font-weight:bold
+    classDef l7 fill:#ffffff,stroke:#16a34a,color:#1e293b,stroke-width:1px
+    R(["CHƯƠNG 3: QUẢN TRỊ CẦU DỊCH VỤ"]):::root
+    R --> B1["3.1 Nhu cầu, Cầu DV & Hệ thống hàng chờ"]:::b0
+    B1 --> N2("3.1.1 Khái niệm, Phân biệt & Thang 7 bậc"):::l0
+    N2 --- N3("Phân biệt Nhu cầu (Need) vs Cầu (Demand)"):::l0
+    N2 --- N4("Thang nhu cầu dịch vụ 7 bậc"):::l0
+    B1 --> N5("3.1.2 Tám đặc điểm của Nhu cầu & Cầu dịch vụ"):::l0
+    N5 --- N6("Tăng trưởng nhanh · Vô hạn · Đa dạng · Đồng bộ"):::l0
+    N5 --- N7("Thời vụ · Biên độ không đều · Linh hoạt · Lan truyền"):::l0
+    B1 --> N8("3.1.3.1 Sự cần thiết & Tâm lý hàng chờ"):::l0
+    N8 --- N9("7 nguyên nhân hình thành hàng chờ"):::l0
+    N8 --- N10("4 trạng thái tâm lý & Biện pháp ứng phó"):::l0
+    B1 --> N11("3.1.3.2 Năm đặc điểm Hệ thống hàng chờ DV"):::l0
+    N11 --- N12("a. Nhóm dân cư & b. Quá trình đến"):::l0
+    N11 --- N13("c. Ba hình dạng hàng chờ (N3-C7)"):::l0
+    N11 --- N14("d. Kỷ luật hàng chờ & e. Tiến trình DV"):::l0
+    R --> B15["3.2 Nội dung Quản trị Cầu dịch vụ"]:::b1
+    B15 --> N16("3.2.1 Nghiên cứu nhu cầu & Mong đợi của KH"):::l1
+    N16 --- N17("3.2.1.1 Mong đợi 3 chiều & 4 nguồn thông tin"):::l1
+    N16 --- N18("3.2.1.2 Sáu yếu tố ảnh hưởng nhu cầu DV"):::l1
+    N16 --- N19("3.2.1.3–4 Thỏa mãn, ECSI & PP nghiên cứu 3 bậc (GT)"):::l1
+    B15 --> N20("3.2.2 Quản lý Cầu hiện tại & Cầu tiềm năng"):::l1
+    N20 --- N21("3.2.2.1 Quản lý Cầu hiện tại (N3-C9)"):::l1
+    N20 --- N22("3.2.2.2 Quản lý Cầu tiềm năng (N3-C9)"):::l1
+    B15 --> N23("3.2.3 Quản lý Hàng chờ hiện & Hàng chờ ẩn"):::l1
+    N23 --- N24("3.2.3.1 Hàng chờ hiện (7 biện pháp)"):::l1
+    N23 --- N25("3.2.3.2 Hàng chờ ẩn (5 biện pháp)"):::l1

@@ -1,0 +1,51 @@
+flowchart LR
+    classDef root fill:#1e293b,stroke:#0f172a,color:#ffffff,stroke-width:2px,font-weight:bold
+    classDef b0 fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a,stroke-width:1.6px,font-weight:bold
+    classDef l0 fill:#ffffff,stroke:#3b82f6,color:#1e293b,stroke-width:1px
+    classDef b1 fill:#ecfdf5,stroke:#10b981,color:#065f46,stroke-width:1.6px,font-weight:bold
+    classDef l1 fill:#ffffff,stroke:#10b981,color:#1e293b,stroke-width:1px
+    classDef b2 fill:#fffbeb,stroke:#f59e0b,color:#78350f,stroke-width:1.6px,font-weight:bold
+    classDef l2 fill:#ffffff,stroke:#f59e0b,color:#1e293b,stroke-width:1px
+    classDef b3 fill:#f5f3ff,stroke:#8b5cf6,color:#4c1d95,stroke-width:1.6px,font-weight:bold
+    classDef l3 fill:#ffffff,stroke:#8b5cf6,color:#1e293b,stroke-width:1px
+    classDef b4 fill:#fff1f2,stroke:#f43f5e,color:#881337,stroke-width:1.6px,font-weight:bold
+    classDef l4 fill:#ffffff,stroke:#f43f5e,color:#1e293b,stroke-width:1px
+    classDef b5 fill:#ecfeff,stroke:#06b6d4,color:#155e75,stroke-width:1.6px,font-weight:bold
+    classDef l5 fill:#ffffff,stroke:#06b6d4,color:#1e293b,stroke-width:1px
+    R(["CHƯƠNG 5: CÁC LOẠI HÌNH<br/>& LỰA CHỌN CHIẾN LƯỢC"]):::root
+    R --> B1["5.1. CL cấp công ty"]:::b0
+    B1 --> N2("CL Đa dạng hóa"):::l0
+    N2 --- N3("3 nền tảng đa dạng hóa"):::l0
+    N2 --- N4("Đa dạng hóa có liên quan"):::l0
+    N2 --- N5("Đa dạng hóa không liên quan"):::l0
+    N2 --- N6("Đa dạng hóa hàng ngang"):::l0
+    B1 --> N7("CL Tích hợp (Liên kết)"):::l0
+    N7 --- N8("Tích hợp phía trước"):::l0
+    N7 --- N9("Tích hợp phía sau"):::l0
+    N7 --- N10("Tích hợp hàng ngang"):::l0
+    B1 --> N11("CL Cường độ (Ansoff)"):::l0
+    N11 --- N12("Thâm nhập thị trường"):::l0
+    N11 --- N13("Phát triển thị trường"):::l0
+    N11 --- N14("Phát triển sản phẩm"):::l0
+    B1 --> N15("CL Loại bỏ SBU & Khác"):::l0
+    R --> B16["5.2. CL cấp kinh doanh"]:::b1
+    B16 --> N17("1. Dẫn đạo về chi phí"):::l1
+    B16 --> N18("2. Khác biệt hóa"):::l1
+    B16 --> N19("3. Tập trung hóa"):::l1
+    R --> B20["5.3. CL Vị thế & Chức năng (GT)"]:::b2
+    B20 --> N21("4 vị thế thị trường (GT Ch.4)"):::l2
+    B20 --> N22("6 CL cấp chức năng (GT Ch.5)"):::l2
+    R --> B23["5.4. Lựa chọn & Ra quyết định CL"]:::b3
+    B23 --> N24("GĐ 1: Nhập dữ liệu (GT)"):::l3
+    B23 --> N25("GĐ 2: Ma trận BCG"):::l3
+    N25 --- N26("Ngôi sao (Stars)"):::l3
+    N25 --- N27("Dấu hỏi (Question Marks)"):::l3
+    N25 --- N28("Bò tiền (Cash Cows)"):::l3
+    N25 --- N29("Chó (Dogs)"):::l3
+    B23 --> N30("GĐ 2: Ma trận TOWS (8 bước)"):::l3
+    N30 --- N31("SO (Mạnh + Cơ hội)"):::l3
+    N30 --- N32("WO (Yếu + Cơ hội)"):::l3
+    N30 --- N33("ST (Mạnh + Thách thức)"):::l3
+    N30 --- N34("WT (Yếu + Thách thức)"):::l3
+    B23 --> N35("GĐ 2: SPACE, IE & Tổng hợp (GT)"):::l3
+    B23 --> N36("GĐ 3: Ma trận QSPM (6 bước)"):::l3

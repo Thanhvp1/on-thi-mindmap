@@ -1,0 +1,58 @@
+flowchart LR
+    classDef root fill:#0f172a,stroke:#0f172a,color:#ffffff,stroke-width:2px,font-weight:bold
+    classDef b0 fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a,stroke-width:1.6px,font-weight:bold
+    classDef l0 fill:#ffffff,stroke:#3b82f6,color:#1e293b,stroke-width:1px
+    classDef b1 fill:#ecfdf5,stroke:#10b981,color:#065f46,stroke-width:1.6px,font-weight:bold
+    classDef l1 fill:#ffffff,stroke:#10b981,color:#1e293b,stroke-width:1px
+    classDef b2 fill:#fffbeb,stroke:#f59e0b,color:#78350f,stroke-width:1.6px,font-weight:bold
+    classDef l2 fill:#ffffff,stroke:#f59e0b,color:#1e293b,stroke-width:1px
+    classDef b3 fill:#f5f3ff,stroke:#8b5cf6,color:#4c1d95,stroke-width:1.6px,font-weight:bold
+    classDef l3 fill:#ffffff,stroke:#8b5cf6,color:#1e293b,stroke-width:1px
+    classDef b4 fill:#fff1f2,stroke:#f43f5e,color:#881337,stroke-width:1.6px,font-weight:bold
+    classDef l4 fill:#ffffff,stroke:#f43f5e,color:#1e293b,stroke-width:1px
+    classDef b5 fill:#ecfeff,stroke:#06b6d4,color:#155e75,stroke-width:1.6px,font-weight:bold
+    classDef l5 fill:#ffffff,stroke:#06b6d4,color:#1e293b,stroke-width:1px
+    classDef b6 fill:#fdf4ff,stroke:#d946ef,color:#701a75,stroke-width:1.6px,font-weight:bold
+    classDef l6 fill:#ffffff,stroke:#d946ef,color:#1e293b,stroke-width:1px
+    classDef b7 fill:#f0fdf4,stroke:#16a34a,color:#14532d,stroke-width:1.6px,font-weight:bold
+    classDef l7 fill:#ffffff,stroke:#16a34a,color:#1e293b,stroke-width:1px
+    R(["CHƯƠNG 5: QUẢN TRỊ ĐỊNH GIÁ TMĐT"]):::root
+    R --> B1["5.1 Quan điểm về giá & Biến đổi trên Internet"]:::b0
+    B1 --> N2("5.1.1 Quan điểm Người mua & 5 chi phí tiết kiệm<br/>[N2-C6, N3-C11]"):::l0
+    N2 --- N3("Công thức Giá trị KH & 5 chi phí tiết kiệm (tr.230)"):::l0
+    B1 --> N4("5.1.2 Quyền thương lượng người mua & Tâm lý con số<br/>[N3-C10, N3-C12]"):::l0
+    N4 --- N5("Quyền thương lượng & Đấu giá ngược (tr.231–232)"):::l0
+    N4 --- N6("5 hiệu ứng Tâm lý con số trong định giá số"):::l0
+    B1 --> N7("5.1.3 Quan điểm Người bán & Thay đổi định giá Internet<br/>[N3-C10, N3-C11]"):::l0
+    N7 --- N8("Giá người bán & Hậu quả định giá kém (tr.233)"):::l0
+    N7 --- N9("5 biến đổi định giá trên môi trường Internet"):::l0
+    B1 --> N10("5.1.4a Internet tạo Áp lực GIẢM giá bán<br/>[N3-C2]"):::l0
+    N10 --- N11("Sức ép giảm giá: Tự động hóa & So sánh giá (tr.238)"):::l0
+    B1 --> N12("5.1.4b Internet tạo Áp lực TĂNG giá bán<br/>[N3-C3]"):::l0
+    N12 --- N13("Sức ép tăng giá: Phân phối lẻ & Chi phí kéo khách (tr.237)"):::l0
+    R --> B14["5.2 Các nhân tố ảnh hưởng đến định giá TMĐT"]:::b1
+    B14 --> N15("5.2.1 Các nhân tố bên trong doanh nghiệp<br/>[N2-C38]"):::l1
+    N15 --- N16("Mục tiêu định giá: Lợi nhuận · Thị trường · Cạnh tranh"):::l1
+    N15 --- N17("Nhất quán Mar-Mix: Case Volvo · Apple · Tesla"):::l1
+    N15 --- N18("CNTT & Dữ liệu tương tác hai chiều"):::l1
+    B14 --> N19("5.2.2a Cấu trúc thị trường (4 mô hình)<br/>[N2-C40, N3-C8]"):::l1
+    N19 --- N20("4 cấu trúc thị trường (Slide Ch.5 tr.240–243)"):::l1
+    N19 --- N21("Vì sao Cạnh tranh độc quyền phổ biến nhất?"):::l1
+    B14 --> N22("5.2.2b Hiệu suất thị trường & Biên độ giá nhỏ<br/>[N2-C40, N3-C6]"):::l1
+    N22 --- N23("Hiệu suất TT: Co giãn cầu & Shopping Agents (tr.244)"):::l1
+    N22 --- N24("Thay đổi giá thường xuyên với biên độ nhỏ (tr.245)"):::l1
+    R --> B25["5.3 Các chiến lược định giá trong TMĐT"]:::b2
+    B25 --> N26("5.3.1 Tổng quan chiến lược & Thực tiễn tại VN<br/>[N2-C39]"):::l2
+    N26 --- N27("Mô hình lai tại VN & Tình huống VinFast"):::l2
+    B25 --> N28("5.3.2 Chiến lược định giá cố định (Fixed Pricing)<br/>[N3-C4, N3-C7]"):::l2
+    N28 --- N29("Định giá dẫn đạo (Price Leadership — tr.249)"):::l2
+    N28 --- N30("Định giá khuyến mại (Promotional Pricing — tr.250–251)"):::l2
+    B25 --> N31("5.3.3 Chiến lược định giá biến đổi (Dynamic Pricing)<br/>[N3-C5, N3-C7, N3-C11]"):::l2
+    N31 --- N32("Phân đoạn thị trường & Phân đoạn địa lý (tr.252–254)"):::l2
+    N31 --- N33("Định giá theo Giá trị — Pareto 80/20 (tr.255)"):::l2
+    N31 --- N34("Định giá thỏa thuận & Đấu giá trực tuyến (tr.256)"):::l2
+    B25 --> N35("5.3.4 Chiến lược định giá hàng đổi hàng (Barter)<br/>[N3-C9]"):::l2
+    N35 --- N36("Bản chất & 3 hình thức Barter trực tuyến (tr.257)"):::l2
+    B25 --> N37("5.3.5 Định giá SP mới & Mô hình số (Freemium/Sub)"):::l2
+    N37 --- N38("Hớt váng · Xâm nhập · Giá rẻ vs Cao cấp (PA tr.54–55)"):::l2
+    N37 --- N39("Định giá Miễn phí (Freemium) & Thuê bao (Microsoft 365)"):::l2

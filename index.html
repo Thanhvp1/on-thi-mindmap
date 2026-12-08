@@ -2190,7 +2190,8 @@
               qtdv: (p.examDates && p.examDates.qtdv) || DEFAULT_EXAM_ISO
             },
             redFlags: Array.isArray(p.redFlags) ? p.redFlags : [],
-            theme: p.theme === 'dark' ? 'dark' : 'light'
+            theme: p.theme === 'dark' ? 'dark' : 'light',
+            viewSession: (p.viewSession && typeof p.viewSession === 'object') ? p.viewSession : null
           };
         }
         for (const k of PREV_KEYS) {
@@ -3082,9 +3083,46 @@
     window.addEventListener('storage', syncExternalMindmapProgress);
 
     updateDashboard();
+    if (state.viewSession) {
+      if (state.viewSession.activePhase && document.querySelector(`#phase-filters .chip[data-phase="${state.viewSession.activePhase}"]`)) {
+        activePhase = state.viewSession.activePhase;
+        document.querySelectorAll('#phase-filters .chip').forEach(b => b.classList.toggle('active', b.dataset.phase === activePhase));
+      }
+      if (state.viewSession.activeCourse && document.querySelector(`#course-filters .chip[data-course="${state.viewSession.activeCourse}"]`)) {
+        activeCourse = state.viewSession.activeCourse;
+        document.querySelectorAll('#course-filters .chip').forEach(b => b.classList.toggle('active', b.dataset.course === activeCourse));
+      }
+    }
     renderSchedule();
     syncMobileActionStates();
+    if (state.viewSession && typeof state.viewSession.scrollY === 'number' && state.viewSession.scrollY > 20) {
+      requestAnimationFrame(() => window.scrollTo({ top: state.viewSession.scrollY, behavior: 'instant' }));
+    }
     requestAnimationFrame(() => centerHeatmapActiveCell());
+
+    let hubViewTimer = null;
+    function persistHubViewNow() {
+      clearTimeout(hubViewTimer);
+      state.viewSession = {
+        activePhase,
+        activeCourse,
+        scrollY: Math.round(window.scrollY || 0),
+      };
+      saveState();
+    }
+    function scheduleHubViewSave(delay = 220) {
+      clearTimeout(hubViewTimer);
+      hubViewTimer = setTimeout(persistHubViewNow, delay);
+    }
+    window.addEventListener('scroll', () => scheduleHubViewSave(220), { passive: true });
+    document.querySelectorAll('#phase-filters .chip, #course-filters .chip').forEach(btn => {
+      btn.addEventListener('click', () => scheduleHubViewSave(80));
+    });
+    window.addEventListener('pagehide', persistHubViewNow);
+    window.addEventListener('beforeunload', persistHubViewNow);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') persistHubViewNow();
+    });
   </script>
 </body>
 </html>

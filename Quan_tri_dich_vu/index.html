@@ -2196,8 +2196,24 @@
 
     function normVi(str) {
       return (str || '').toLowerCase()
+        .replace(/==|\*\*|~~|`/g, '')
+        .replace(/\*/g, '')
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/đ/g, 'd');
+    }
+
+    function stripInlineMd(str) {
+      return (str || '')
+        .replace(/<br\s*\/?>/gi, ' ')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/==((?:[^=]|=(?!=))+)==/g, '$1')
+        .replace(/~~((?:[^~]|~(?!~))+)~~/g, '$1')
+        .replace(/\*\*\*([^*]+)\*\*\*/g, '$1')
+        .replace(/\*\*((?:[^*]|\*(?!\*))+)\*\*/g, '$1')
+        .replace(/(^|[^*])\*([^\s*](?:[^*]*[^\s*])?)\*(?!\*)/g, '$1$2')
+        .replace(/^\s*\|.*\|\s*$/gm, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
     function escapeHtml(s) {
@@ -2210,10 +2226,17 @@
 
     function formatInline(raw) {
       let s = escapeHtml(raw).replace(/&lt;br\s*\/?&gt;/gi, '<br>');
-      s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
-      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      const codeSpans = [];
+      s = s.replace(/`([^`]+)`/g, (_, c) => {
+        const idx = codeSpans.push(`<code>${c}</code>`) - 1;
+        return `\x00CODE${idx}\x00`;
+      });
+      s = s.replace(/~~((?:[^~]|~(?!~))+)~~/g, '<del>$1</del>');
+      s = s.replace(/==((?:[^=]|=(?!=))+)==/g, '<mark class="rc-hl">$1</mark>');
+      s = s.replace(/\*\*\*(?!\s)([^*]+?)(?<!\s)\*\*\*/g, '<strong><em>$1</em></strong>');
+      s = s.replace(/\*\*(?!\s)((?:\*[^\s*](?:[^*]*?[^\s*])?\*|[^*]|\*(?!\*))+?)(?<!\s)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/(^|[^*])\*(?!\s)([^\s*](?:[^*]*?[^\s*])?)\*(?!\*)/g, '$1<em>$2</em>');
+      s = s.replace(/\x00CODE(\d+)\x00/g, (_, i) => codeSpans[Number(i)]);
       return s;
     }
 
@@ -2272,11 +2295,9 @@
 
         if (trim.startsWith('⇒') || trim.startsWith('→')) {
           out += `<div class="rc-arrow">${formatInline(trim)}</div>`;
-        } else if (/^\s{4,}(–|-|•|\d+\.)/.test(raw)) {
+        } else if (/^\s{2,}(–|-|•|\+|\d+\.|\(\d+\)|[a-z]\))\s+/.test(raw)) {
           out += `<div class="rc-sub">${formatInline(trim)}</div>`;
-        } else if (/^\s{2,}(–|-|•|[a-z]\))/.test(raw)) {
-          out += `<div class="rc-sub">${formatInline(trim)}</div>`;
-        } else if (/^(•|–|-|\d+\.)\s+/.test(trim)) {
+        } else if (/^(•|–|-|\+|\d+\.|\(\d+\))\s+/.test(trim)) {
           out += `<div class="rc-bullet">${formatInline(trim)}</div>`;
         } else {
           out += `<div class="rc-line">${formatInline(trim)}</div>`;
@@ -3633,7 +3654,7 @@
           const gtBadge = matchedGtOnly ? '<span class="sr-gt">📘 GT</span>' : '';
           const firstEx = item.codes.length ? EXAM_BANK[matchedCode || item.codes[0]] : null;
           const snipRaw = matchedGtOnly ? item.gtNote : (firstEx ? firstEx.q : item.note);
-          const snip = (snipRaw || '').replace(/\*\*/g, '').replace(/\*/g, '');
+          const snip = stripInlineMd(snipRaw || '');
           return `
             <div class="sr-item" data-ch="${item.chIdx}" data-uid="${item.uid}" data-code="${matchedCode}" data-opengt="${matchedGtOnly ? '1' : ''}">
               <div class="sr-top">

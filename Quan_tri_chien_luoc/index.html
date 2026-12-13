@@ -2253,6 +2253,10 @@
     }
     const progress = loadProgress();
     if (typeof progress.autoOpenGt !== 'boolean') progress.autoOpenGt = false;
+    if (!progress.doneChapters || typeof progress.doneChapters !== 'object') progress.doneChapters = {};
+    if (!progress.doneNodes || typeof progress.doneNodes !== 'object') progress.doneNodes = {};
+    if (!progress.chapterStates || typeof progress.chapterStates !== 'object') progress.chapterStates = {};
+    if (!progress.lastSession || typeof progress.lastSession !== 'object') progress.lastSession = null;
 
     // State
     let currentIdx = 0;
@@ -4612,27 +4616,338 @@
       exportPngFile();
     });
 
-    (function initFromQuery() {
+    // Session & Reading Position Persistence (Desktop 3-Col + Mobile 4-Tab + Exam Bank)
+    let isRestoringSession = false;
+    let sessionSaveTimer = null;
+
+    function captureChapterStateSnapshot(chIdx) {
+      const ch = CHAPTERS[chIdx];
+      if (!ch) return;
+      const gtEl = inspBodyEl.querySelector('.gt-card');
+      const openExamCodes = [...inspBodyEl.querySelectorAll('.exam-card.open')]
+        .map(c => c.getAttribute('data-ex-code'))
+        .filter(Boolean);
+      const foldedStdIndices = [];
+      [...inspBodyEl.querySelectorAll('.std-collapsible')].forEach((el, idx) => {
+        if (el.classList.contains('folded')) foldedStdIndices.push(idx);
+      });
+      progress.chapterStates[ch.id] = {
+        selectedUid: selectedUid || ch.tree.uid,
+        collapsedUids: [...collapsedSet],
+        focusedBranchIdx: focusedBranchIdx,
+        mapView: {
+          scale: Math.round(scale * 10000) / 10000,
+          panX: Math.round(panX * 100) / 100,
+          panY: Math.round(panY * 100) / 100,
+          isMobile: isMobileViewport(),
+        },
+        inspScrollTop: Math.round(inspBodyEl.scrollTop || 0),
+        gtOpen: gtEl ? gtEl.classList.contains('open') : !!autoOpenGt,
+        openExamCodes,
+        foldedStdIndices,
+      };
+    }
+
+    function persistSessionImmediate() {
+      if (isRestoringSession) return;
+      clearTimeout(sessionSaveTimer);
+      sessionSaveTimer = null;
+      captureChapterStateSnapshot(currentIdx);
+      const curCh = CHAPTERS[currentIdx] || CHAPTERS[0];
+      const bankIsOpen = bankModalEl.classList.contains('open');
+      const prevBank = (progress.lastSession && progress.lastSession.bankState) || {};
+      const bankOpenCodes = bankIsOpen
+        ? [...bankListEl.querySelectorAll('.exam-card.open')].map(c => c.getAttribute('data-ex-code')).filter(Boolean)
+        : (prevBank.openCodes || []);
+      progress.lastSession = {
+        chapterId: curCh.id,
+        chapterIdx: currentIdx,
+        defaultExpandDepth,
+        examFilter,
+        sidebarHidden: appEl.classList.contains('sidebar-hidden'),
+        inspectorHidden: appEl.classList.contains('inspector-hidden'),
+        chapterListScrollTop: Math.round(chapterListEl.scrollTop || 0),
+        mobileTab: appEl.dataset.mobileTab || 'map',
+        lastNonBankMobileTab: lastNonBankMobileTab || 'map',
+        bankState: {
+          open: bankIsOpen,
+          groupFilter: bankGroupFilter,
+          chapterFilter: bankChapterFilter,
+          searchQuery: bankSearchQuery,
+          forceOpen: !!bankForceOpen,
+          scrollTop: bankIsOpen ? Math.round(bankListEl.scrollTop || 0) : (prevBank.scrollTop || 0),
+          openCodes: bankOpenCodes,
+        },
+        updatedAt: Date.now(),
+      };
+      saveProgress();
+    }
+
+    function scheduleSessionSave(delay = 180) {
+      if (isRestoringSession) return;
+      clearTimeout(sessionSaveTimer);
+      sessionSaveTimer = setTimeout(persistSessionImmediate, delay);
+    }
+
+    const origApplyTransform = applyTransform;
+    applyTransform = function() {
+      origApplyTransform();
+      scheduleSessionSave(240);
+    };
+
+    const origRenderInspector = renderInspector;
+    renderInspector = function(focusExamCode = null, forceOpenGt = false) {
+      origRenderInspector(focusExamCode, forceOpenGt);
+      scheduleSessionSave(140);
+    };
+
+    const origToggleCollapse = toggleCollapse;
+    toggleCollapse = function(uid) {
+      origToggleCollapse(uid);
+      scheduleSessionSave(140);
+    };
+
+    const origRenderBankModal = renderBankModal;
+    renderBankModal = function() {
+      origRenderBankModal();
+      scheduleSessionSave(180);
+    };
+
+    const origSetMobileTab = setMobileTab;
+    setMobileTab = function(tab) {
+      origSetMobileTab(tab);
+      scheduleSessionSave(140);
+    };
+
+    function applySavedChapterView(ch, savedCh) {
+      if (!ch || !savedCh) return false;
+      const validPath = (savedCh.selectedUid && findNodePath(ch.tree, savedCh.selectedUid))
+        ? findNodePath(ch.tree, savedCh.selectedUid)
+        : null;
+      selectedUid = validPath ? savedCh.selectedUid : ch.tree.uid;
+      highlightUid = null;
+
+      if (Array.isArray(savedCh.collapsedUids)) {
+        collapsedSet = new Set(savedCh.collapsedUids);
+      }
+
+      const branches = ch.tree.children || [];
+      if (typeof savedCh.focusedBranchIdx === 'number' && savedCh.focusedBranchIdx >= 0 && savedCh.focusedBranchIdx < branches.length) {
+        focusedBranchIdx = savedCh.focusedBranchIdx;
+        btnFocusReset.style.display = 'inline-flex';
+      } else {
+        focusedBranchIdx = null;
+        btnFocusReset.style.display = 'none';
+      }
+
+      renderJumpBar();
+      renderMindmap(false);
+
+      const mv = savedCh.mapView;
+      if (mv && typeof mv.scale === 'number' && Number.isFinite(mv.scale) && Number.isFinite(mv.panX) && Number.isFinite(mv.panY) && mv.isMobile === isMobileViewport()) {
+        scale = Math.max(0.2, Math.min(2.6, mv.scale));
+        panX = mv.panX;
+        panY = mv.panY;
+        pendingMapFit = false;
+        pendingCenterUid = null;
+        origApplyTransform();
+      } else if (selectedUid !== ch.tree.uid) {
+        centerOnNode(selectedUid);
+      } else {
+        fitToScreen();
+      }
+
+      origRenderInspector(null, !!savedCh.gtOpen);
+
+      const gtEl = inspBodyEl.querySelector('.gt-card');
+      if (gtEl && typeof savedCh.gtOpen === 'boolean') {
+        gtEl.classList.toggle('open', savedCh.gtOpen);
+      }
+      if (Array.isArray(savedCh.openExamCodes)) {
+        const openSet = new Set(savedCh.openExamCodes);
+        const cards = [...inspBodyEl.querySelectorAll('.exam-card')];
+        cards.forEach(c => c.classList.toggle('open', openSet.has(c.getAttribute('data-ex-code'))));
+        const toggleAllBtn = document.getElementById('btn-toggle-all-ex');
+        if (toggleAllBtn && cards.length > 1) {
+          toggleAllBtn.textContent = cards.every(c => c.classList.contains('open')) ? 'Thu gọn hết' : 'Mở tất cả';
+        }
+      }
+      if (Array.isArray(savedCh.foldedStdIndices)) {
+        const foldSet = new Set(savedCh.foldedStdIndices);
+        [...inspBodyEl.querySelectorAll('.std-collapsible')].forEach((el, idx) => {
+          el.classList.toggle('folded', foldSet.has(idx));
+        });
+      }
+      const targetScroll = Number(savedCh.inspScrollTop) || 0;
+      inspBodyEl.scrollTop = targetScroll;
+      requestAnimationFrame(() => { inspBodyEl.scrollTop = targetScroll; });
+      return true;
+    }
+
+    const origSelectChapter = selectChapter;
+    selectChapter = function(idx, targetUid = null, focusExamCode = null, forceOpenGt = false) {
+      const prevIdx = currentIdx;
+      if (!isRestoringSession && CHAPTERS[prevIdx]) {
+        captureChapterStateSnapshot(prevIdx);
+      }
+      origSelectChapter(idx, targetUid, focusExamCode, forceOpenGt);
+      if (!isRestoringSession && idx !== prevIdx && !targetUid && !focusExamCode && examFilter === 'all') {
+        const savedCh = progress.chapterStates[CHAPTERS[idx]?.id];
+        if (savedCh) {
+          isRestoringSession = true;
+          try { applySavedChapterView(CHAPTERS[idx], savedCh); } finally { isRestoringSession = false; }
+        }
+      }
+      scheduleSessionSave(120);
+    };
+
+    inspBodyEl.addEventListener('scroll', () => scheduleSessionSave(200), { passive: true });
+    bankListEl.addEventListener('scroll', () => scheduleSessionSave(200), { passive: true });
+    chapterListEl.addEventListener('scroll', () => scheduleSessionSave(260), { passive: true });
+
+    document.addEventListener('click', (e) => {
+      if (isRestoringSession) return;
+      if (e.target.closest('.gt-card-head, .exam-card-head, [data-std-toggle], #btn-toggle-all-ex, #btn-bank-expand-all, #btn-bank-collapse-all, #btn-open-bank, #btn-close-bank, #btn-toggle-sidebar, #btn-toggle-insp, #btn-close-insp, [data-depth], [data-exam], .jump-pill, #btn-focus-reset') || e.target === bankModalEl) {
+        scheduleSessionSave(90);
+      }
+    });
+
+    window.addEventListener('pagehide', persistSessionImmediate);
+    window.addEventListener('beforeunload', persistSessionImmediate);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') persistSessionImmediate();
+    });
+
+    (function initAndRestoreSession() {
+      isRestoringSession = true;
       try {
-        const params = new URLSearchParams(window.location.search);
-        const chParam = (params.get('ch') || '').trim().toLowerCase();
+        const rawSearch = window.location.search;
+        const params = new URLSearchParams(rawSearch);
+        const consumedKey = STORE_KEY + '__consumed_query';
+        let queryAlreadyConsumed = false;
+        try {
+          if (rawSearch && sessionStorage.getItem(consumedKey) === rawSearch) queryAlreadyConsumed = true;
+        } catch {}
+
+        const chParam = !queryAlreadyConsumed ? (params.get('ch') || '').trim().toLowerCase() : '';
+        const tabParam = !queryAlreadyConsumed ? (params.get('tab') || '').trim().toLowerCase() : '';
+
+        if (rawSearch) {
+          try { sessionStorage.setItem(consumedKey, rawSearch); } catch {}
+          try { window.history.replaceState(null, '', window.location.pathname + (window.location.hash || '')); } catch {}
+        }
+
+        const ls = progress.lastSession;
+
+        if (ls) {
+          if (typeof ls.defaultExpandDepth === 'number' && [1, 2, 3, 99].includes(ls.defaultExpandDepth)) {
+            defaultExpandDepth = ls.defaultExpandDepth;
+            document.querySelectorAll('[data-depth]').forEach(b => {
+              b.classList.toggle('active', Number(b.getAttribute('data-depth')) === defaultExpandDepth);
+            });
+          }
+          if (ls.examFilter && !chParam) {
+            const efBtn = document.querySelector(`[data-exam="${ls.examFilter}"]`);
+            if (efBtn) {
+              examFilter = ls.examFilter;
+              document.querySelectorAll('[data-exam]').forEach(b => b.classList.remove('active', 'exam-active'));
+              efBtn.classList.add(examFilter === 'all' ? 'active' : 'exam-active');
+            }
+          }
+          if (ls.sidebarHidden) appEl.classList.add('sidebar-hidden');
+          if (ls.inspectorHidden && !isMobileViewport()) {
+            appEl.classList.add('inspector-hidden');
+            document.getElementById('btn-toggle-insp').classList.remove('active');
+          }
+          applyInspectorWidth(customInspW, false);
+        }
+
         let initIdx = 0;
+        let hasExplicitCh = false;
         if (chParam) {
           const byId = CHAPTERS.findIndex(c => c.id.toLowerCase() === chParam || c.id.toLowerCase() === 'chuong-' + chParam);
-          if (byId !== -1) initIdx = byId;
+          if (byId !== -1) { initIdx = byId; hasExplicitCh = true; }
           else {
             const num = parseInt(chParam, 10);
-            if (!Number.isNaN(num) && num >= 0 && num < CHAPTERS.length) initIdx = num;
+            if (!Number.isNaN(num) && num >= 0 && num < CHAPTERS.length) { initIdx = num; hasExplicitCh = true; }
+          }
+        } else if (ls) {
+          const bySavedId = ls.chapterId ? CHAPTERS.findIndex(c => c.id === ls.chapterId) : -1;
+          if (bySavedId !== -1) initIdx = bySavedId;
+          else if (typeof ls.chapterIdx === 'number' && ls.chapterIdx >= 0 && ls.chapterIdx < CHAPTERS.length) initIdx = ls.chapterIdx;
+        }
+
+        origSelectChapter(initIdx);
+
+        if (isMobileViewport()) {
+          if (ls && ls.lastNonBankMobileTab) lastNonBankMobileTab = ls.lastNonBankMobileTab;
+          const desiredTab = tabParam || (!hasExplicitCh && ls && ls.mobileTab) || 'map';
+          if (desiredTab !== 'bank') origSetMobileTab(desiredTab);
+        }
+
+        const targetCh = CHAPTERS[initIdx];
+        const savedCh = progress.chapterStates[targetCh.id];
+        let restoredSpot = false;
+        if (savedCh) {
+          restoredSpot = applySavedChapterView(targetCh, savedCh);
+        }
+
+        if (ls && typeof ls.chapterListScrollTop === 'number') {
+          chapterListEl.scrollTop = ls.chapterListScrollTop;
+        }
+
+        const bs = ls && ls.bankState;
+        if (bs) {
+          if (bs.groupFilter) {
+            const gBtn = document.querySelector(`[data-bgroup="${bs.groupFilter}"]`);
+            if (gBtn) {
+              bankGroupFilter = bs.groupFilter;
+              document.querySelectorAll('[data-bgroup]').forEach(b => b.classList.toggle('active', b === gBtn));
+            }
+          }
+          if (bs.chapterFilter && bankChFilterEl.querySelector(`option[value="${bs.chapterFilter}"]`)) {
+            bankChapterFilter = bs.chapterFilter;
+            bankChFilterEl.value = bs.chapterFilter;
+          }
+          if (typeof bs.searchQuery === 'string') {
+            bankSearchQuery = bs.searchQuery;
+            bankSearchEl.value = bs.searchQuery;
+          }
+          bankForceOpen = !!bs.forceOpen;
+        }
+
+        const shouldOpenBank = tabParam === 'bank' || (!hasExplicitCh && !tabParam && bs && bs.open);
+        if (shouldOpenBank) {
+          if (isMobileViewport()) origSetMobileTab('bank');
+          else {
+            bankModalEl.classList.add('open');
+            origRenderBankModal();
+          }
+          if (bs && Array.isArray(bs.openCodes)) {
+            const bSet = new Set(bs.openCodes);
+            bankListEl.querySelectorAll('.exam-card').forEach(c => {
+              c.classList.toggle('open', bSet.has(c.getAttribute('data-ex-code')));
+            });
+          }
+          if (bs && typeof bs.scrollTop === 'number') {
+            bankListEl.scrollTop = bs.scrollTop;
+            requestAnimationFrame(() => { bankListEl.scrollTop = bs.scrollTop; });
           }
         }
-        selectChapter(initIdx);
-        if (params.get('tab') === 'read' && isMobileViewport()) setMobileTab('read');
-        else if (params.get('tab') === 'bank') {
-          if (isMobileViewport()) setMobileTab('bank');
-          else document.getElementById('btn-open-bank').click();
+
+        const meaningfulRestore = shouldOpenBank || initIdx > 0 || (restoredSpot && (selectedUid !== targetCh.tree.uid || (savedCh && savedCh.inspScrollTop > 40)));
+        if (meaningfulRestore) {
+          const p = findNodePath(targetCh.tree, selectedUid);
+          const nodeName = p ? p[p.length - 1].label.replace(/<br\s*\/?>/gi, ' ') : targetCh.short;
+          const label = shouldOpenBank
+            ? 'Ngân hàng 55 Câu Đề cương'
+            : (selectedUid !== targetCh.tree.uid ? `${targetCh.short} › ${nodeName}` : targetCh.title);
+          setTimeout(() => showToast(`📍 Đã khôi phục vị trí học: ${label}`), 160);
         }
       } catch {
-        selectChapter(0);
+        origSelectChapter(0);
+      } finally {
+        isRestoringSession = false;
       }
     })();
     window.addEventListener('resize', () => {

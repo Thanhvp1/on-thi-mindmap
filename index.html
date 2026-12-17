@@ -215,6 +215,7 @@
     .btn.mkt-link { border-color: var(--mkt-border); background: var(--mkt-soft); color: var(--mkt-text); }
     .btn.qtcl-link { border-color: var(--qtcl-border); background: var(--qtcl-soft); color: var(--qtcl-text); }
     .btn.qtdv-link { border-color: var(--qtdv-border); background: var(--qtdv-soft); color: var(--qtdv-text); }
+    .btn.qtcn-link { border-color: var(--rose-border); background: var(--rose-soft); color: var(--rose); }
     .btn.flag-btn { border-color: var(--rose-border); background: var(--rose-soft); color: var(--rose); }
 
     /* Container */
@@ -1093,7 +1094,8 @@
       #btn-toggle-timer,
       .topbar-actions .mkt-link,
       .topbar-actions .qtcl-link,
-      .topbar-actions .qtdv-link {
+      .topbar-actions .qtdv-link,
+      .topbar-actions .qtcn-link {
         display: none;
       }
       #btn-backup,
@@ -1115,7 +1117,7 @@
       }
       .mobile-subject-strip {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
       .mss-btn {
@@ -1142,6 +1144,7 @@
       .mss-btn.mkt-link { background: var(--mkt-soft); border-color: var(--mkt-border); color: var(--mkt-text); }
       .mss-btn.qtcl-link { background: var(--qtcl-soft); border-color: var(--qtcl-border); color: var(--qtcl-text); }
       .mss-btn.qtdv-link { background: var(--qtdv-soft); border-color: var(--qtdv-border); color: var(--qtdv-text); }
+      .mss-btn.qtcn-link { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose); }
       .mss-ic {
         flex-shrink: 0;
         font-size: 13px;
@@ -1649,6 +1652,7 @@
         <a class="btn mkt-link" href="./Marketing_TMDT/index.html">📘 MKT TMĐT</a>
         <a class="btn qtcl-link" href="./Quan_tri_chien_luoc/index.html">📗 QT Chiến lược</a>
         <a class="btn qtdv-link" href="./Quan_tri_dich_vu/index.html">📙 QT Dịch vụ</a>
+        <a class="btn qtcn-link" href="./Quan_tri_cong_nghe/index.html">📕 QT Công nghệ</a>
         <button class="btn flag-btn" id="btn-open-rf" type="button">🚩 Câu khó (<span id="rf-count">0</span>)</button>
         <button class="btn" id="btn-toggle-timer" type="button">⏱️ Bấm giờ</button>
         <button class="btn" id="btn-backup" type="button" title="Sao lưu hoặc khôi phục tiến độ">💾 <span class="btn-backup-lbl">Sao lưu</span></button>
@@ -1668,6 +1672,9 @@
       </a>
       <a class="mss-btn qtdv-link" href="./Quan_tri_dich_vu/index.html">
         <span class="mss-ic">📙</span><span class="mss-txt">QT Dịch vụ</span>
+      </a>
+      <a class="mss-btn qtcn-link" href="./Quan_tri_cong_nghe/index.html">
+        <span class="mss-ic">📕</span><span class="mss-txt">QT Công nghệ</span>
       </a>
     </nav>
 
@@ -1720,7 +1727,7 @@
           <div>
             <span class="cc-code">SMGM0511 · Còn 6.5 chương (38.4% giờ mới)</span>
             <h3 class="cc-title">Marketing Thương mại điện tử</h3>
-            <div class="cc-meta">7 chương · 330 nút · 120 câu (Đã xong 1/2 Ch.1 = 9 câu)</div>
+            <div class="cc-meta">7 chương · 330 nút · ⭐ 57 / 120 câu · 103 KN · ⚡ 60p</div>
           </div>
           <a class="btn sm mkt-link" href="./Marketing_TMDT/index.html">Mở Mindmap →</a>
         </div>

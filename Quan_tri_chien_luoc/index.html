@@ -1434,8 +1434,8 @@
       margin: 4px 2px;
     }
     .course-switcher {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: flex;
+      flex-wrap: wrap;
       gap: 4px;
       padding: 8px 10px;
       background: var(--surface);
@@ -1443,6 +1443,7 @@
       flex-shrink: 0;
     }
     .cs-pill {
+      flex: 1 1 auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2024,6 +2025,7 @@
             <a class="mobile-export-item" href="../index.html" style="text-decoration:none;">🏠 Lộ trình 17 ngày</a>
             <a class="mobile-export-item" href="../Marketing_TMDT/index.html" style="text-decoration:none;">📘 Sang MKT TMĐT</a>
             <a class="mobile-export-item" href="../Quan_tri_dich_vu/index.html" style="text-decoration:none;">📙 Sang QT Dịch vụ</a>
+            <a class="mobile-export-item" href="../Quan_tri_cong_nghe/index.html" style="text-decoration:none;">📕 Sang QT Công nghệ</a>
           </div>
         </div>
         <button class="btn rose" id="btn-open-bank" title="Mở kho toàn bộ 55 câu hỏi Đề cương + Đáp án chi tiết + Ví dụ VINMEC thống nhất">📚 55 Câu Đề cương</button>
@@ -2041,6 +2043,7 @@
         <a class="cs-pill" href="../Marketing_TMDT/index.html" title="Chuyển sang Marketing TMĐT">📘 MKT</a>
         <a class="cs-pill active" href="./index.html" title="Đang ở Quản trị Chiến lược">📗 QTCL</a>
         <a class="cs-pill" href="../Quan_tri_dich_vu/index.html" title="Chuyển sang Quản trị Dịch vụ">📙 QTDV</a>
+        <a class="cs-pill" href="../Quan_tri_cong_nghe/index.html" title="Chuyển sang Quản trị Công nghệ">📕 QTCN</a>
       </nav>
       <div class="progress-box">
         <div class="progress-head">

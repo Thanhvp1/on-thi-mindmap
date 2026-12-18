@@ -584,7 +584,26 @@
       gap: 10px;
       white-space: nowrap;
     }
-    .legend-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; transition: opacity 0.15s ease; }
+    .legend-item.muted { opacity: 0.35; text-decoration: line-through; }
+    .btn.map-exam-toggle {
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+    .btn.map-exam-toggle.active {
+      background: #fff1f2;
+      border-color: #fda4af;
+      color: #be123c;
+    }
+    .btn.map-exam-toggle.active:hover {
+      background: #ffe4e6;
+      border-color: #fb7185;
+    }
 
     /* Mermaid Code Overlay */
     .code-view {
@@ -1972,6 +1991,7 @@
             <button class="seg-btn active" data-depth="2">Cấp 2</button>
             <button class="seg-btn" data-depth="99">Mở hết</button>
           </div>
+          <button class="btn map-exam-toggle active" id="btn-toggle-map-exams" type="button" aria-pressed="true" title="Bật/tắt hiển thị nhãn mã câu thi trên sơ đồ Mindmap (Phím tắt: Alt+E)">🏷️ Mã thi</button>
           <button class="btn" id="btn-focus-reset" style="display:none;">Hiện hết nhánh</button>
         </div>
       </div>
@@ -1992,7 +2012,7 @@
           </div>
 
           <div class="float-group legend">
-            <span class="legend-item"><span class="dot" style="background:#e11d48;"></span> Có câu thi</span>
+            <span class="legend-item" data-exam-legend="1"><span class="dot" style="background:#e11d48;"></span> Có câu thi</span>
             <span class="legend-item"><span class="dot" style="background:#06b6d4;"></span> Giáo trình</span>
             <span class="legend-item"><span class="dot" style="background:#10b981;"></span> Đã nhớ</span>
           </div>
@@ -2161,6 +2181,7 @@
             doneNodes: parsed.doneNodes || {},
             doneExams: parsed.doneExams || {},
             autoOpenGt: !!parsed.autoOpenGt,
+            showMapExams: parsed.showMapExams !== false,
             inspectorWide: !!parsed.inspectorWide,
             inspectorWidth: (typeof parsed.inspectorWidth === 'number' && Number.isFinite(parsed.inspectorWidth))
               ? parsed.inspectorWidth
@@ -2173,7 +2194,7 @@
           };
         }
       } catch {}
-      return { doneChapters: {}, doneNodes: {}, doneExams: {}, autoOpenGt: false, inspectorWide: false, inspectorWidth: null, inspectorZoom: null, lastSession: null, chapterStates: {} };
+      return { doneChapters: {}, doneNodes: {}, doneExams: {}, autoOpenGt: false, showMapExams: true, inspectorWide: false, inspectorWidth: null, inspectorZoom: null, lastSession: null, chapterStates: {} };
     }
     function saveProgress() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch {}
@@ -2185,6 +2206,7 @@
     let defaultExpandDepth = 2;
     let examFilter = 'all';
     let autoOpenGt = !!progress.autoOpenGt;
+    let showMapExams = progress.showMapExams !== false;
     let collapsedSet = new Set();
     let selectedUid = null;
     let focusedBranchIdx = null;
@@ -2657,7 +2679,7 @@
       mnbTitleEl.textContent = cleanTitle;
       if (codes.length > 0) {
         mnbExamPillEl.textContent = codes.length === 1 ? codes[0] : `${codes.length} câu thi`;
-        mnbExamPillEl.style.display = 'inline-flex';
+        mnbExamPillEl.style.display = showMapExams ? 'inline-flex' : 'none';
         mtabReadBadgeEl.textContent = String(codes.length);
         mtabReadBadgeEl.style.display = 'inline-flex';
       } else {
@@ -2804,6 +2826,7 @@
     }
 
     function getNodeExamPillText(node) {
+      if (!showMapExams) return '';
       const codes = getNodeExamCodes(node);
       if (!codes.length) return '';
       const filtered = (examFilter === 'all' || examFilter === 'any')
@@ -2834,7 +2857,9 @@
       const padX = depth === 0 ? 22 : depth === 1 ? 16 : 14;
       const padY = depth === 0 ? 14 : depth === 1 ? 10 : 8;
       const lineH = fontSize * 1.38;
-      const dotExtra = (!pillTxt && (node.tag === 'Giáo trình' || progress.doneNodes[node.uid])) ? 14 : 0;
+      const nCodes = getNodeExamCodes(node);
+      const isDoneNode = !!progress.doneNodes[node.uid] || (nCodes.length > 0 && nCodes.every(c => progress.doneExams[c]));
+      const dotExtra = (!pillTxt && (node.tag === 'Giáo trình' || isDoneNode)) ? 14 : 0;
       const pillGap = pillW ? pillW + 10 : 0;
       return {
         lines,
@@ -3980,6 +4005,60 @@
       btnFocusReset.style.display = 'none';
       renderJumpBar();
       renderMindmap(true);
+    });
+
+    const btnToggleMapExams = document.getElementById('btn-toggle-map-exams');
+    function syncMapExamToggleUI() {
+      if (btnToggleMapExams) {
+        btnToggleMapExams.classList.toggle('active', showMapExams);
+        btnToggleMapExams.setAttribute('aria-pressed', showMapExams ? 'true' : 'false');
+        btnToggleMapExams.textContent = showMapExams ? '🏷️ Mã thi' : '🏷️ Ẩn mã thi';
+      }
+      document.querySelectorAll('[data-exam-legend]').forEach(el => {
+        el.classList.toggle('muted', !showMapExams);
+      });
+    }
+    function toggleMapExams() {
+      const prevNode = selectedUid ? lastLayoutNodes.get(selectedUid) : null;
+      const prevCx = prevNode ? (prevNode.x + prevNode.w / 2) : null;
+      const prevCy = prevNode ? (prevNode.y + prevNode.h / 2) : null;
+
+      showMapExams = !showMapExams;
+      progress.showMapExams = showMapExams;
+      saveProgress();
+      syncMapExamToggleUI();
+
+      renderMindmap(false);
+      if (prevCx !== null && selectedUid) {
+        const nextNode = lastLayoutNodes.get(selectedUid);
+        if (nextNode) {
+          panX += (prevCx - (nextNode.x + nextNode.w / 2)) * scale;
+          panY += (prevCy - (nextNode.y + nextNode.h / 2)) * scale;
+          applyTransform();
+        }
+      }
+      const curCh = CHAPTERS[currentIdx];
+      const curPath = (curCh && selectedUid) ? findNodePath(curCh.tree, selectedUid) : null;
+      if (curPath && curPath.length) {
+        const curN = curPath[curPath.length - 1];
+        syncMobileNodeBar(curN, getNodeExamCodes(curN));
+      }
+      if (typeof scheduleSessionSave === 'function') scheduleSessionSave(120);
+      showToast(showMapExams
+        ? 'Đã hiện nhãn mã câu thi trên sơ đồ Mindmap'
+        : 'Đã ẩn nhãn mã câu thi trên sơ đồ (chế độ sơ đồ thuần)');
+    }
+    syncMapExamToggleUI();
+    if (btnToggleMapExams) {
+      btnToggleMapExams.addEventListener('click', toggleMapExams);
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'e') {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        e.preventDefault();
+        toggleMapExams();
+      }
     });
 
     // Pan & Zoom (Mouse + Multi-Touch 1-finger Pan & 2-finger Pinch-to-Zoom)

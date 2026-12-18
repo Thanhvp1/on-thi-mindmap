@@ -1,5 +1,7 @@
 # Mindmap & Ngân hàng 73 Câu Ôn tập — Quản trị Công nghệ (`QTCN` — 3 TC)
 
+> 🌐 **Học trực tuyến trên GitHub Pages (Click để mở ngay):** [**https://thanhvp1.github.io/on-thi-mindmap/Quan_tri_cong_nghe/**](https://thanhvp1.github.io/on-thi-mindmap/Quan_tri_cong_nghe/) · [🏠 Về Trang Chủ Lộ Trình](https://thanhvp1.github.io/on-thi-mindmap/)
+
 > **Mở bản học tập & ôn thi tương tác đẹp nhất (100% offline):** Mở trực tiếp file [`index.html`](./index.html) bằng trình duyệt (Chrome / Edge / Firefox — không cần Internet, không cần cài server). Gồm **197 nút chuẩn bộ Slide Bộ môn Quản trị Chất lượng – ĐHTM (TS. Đặng Thu Hương · ThS. Trần Phương Mai · ThS. Nguyễn Thị Khánh Quỳnh) & Bài giảng TEXT ĐHTM (119 trang) + thẻ gấp gọn `📘 Bổ sung chuyên sâu từ Giáo trình ĐHKTQD` (GVC. Nguyễn Đăng Dậu & Nguyễn Xuân Tài)**, **Ngân hàng đủ 73 câu hỏi ôn tập chính thức (`Nhóm 1: 27 câu · Nhóm 2: 40 câu · Nhóm 3: 6 câu`)** với kiến trúc **Single Source of Truth (`EXAM_BANK`)**, cập nhật chuẩn **Luật Chuyển giao công nghệ 2017** & **Luật KH&CN 2013**, **Hệ sinh thái 3 Hồ sơ Công nghệ & Doanh nghiệp Tủ xuyên suốt 7 chương** (*Tủ 1: VinFast & Viettel · Tủ 2: Vinamilk UHT & AI/Cloud ERP · Tủ 3: Formosa vs Samsung/Intel & Chiến lược KHCN 2030*), **Kéo thay đổi độ rộng & Thu phóng nội dung (`70%–160%`)**, **Thanh tiến độ kép**, **Tìm kiếm tức thì (`Ctrl+K`)** và **Xuất ảnh SVG/PNG 2x**.
 
 ---

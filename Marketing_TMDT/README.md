@@ -1,5 +1,7 @@
 # Mindmap, ⚡ Cẩm nang Nước rút 60 Phút, Từ điển 103 Khái niệm & Đề cương Kép (⭐ 57 + 📚 120 Câu) — Marketing TMĐT
 
+> 🌐 **Học trực tuyến trên GitHub Pages (Click để mở ngay):** [**https://thanhvp1.github.io/on-thi-mindmap/Marketing_TMDT/**](https://thanhvp1.github.io/on-thi-mindmap/Marketing_TMDT/) · [🏠 Về Trang Chủ Lộ Trình](https://thanhvp1.github.io/on-thi-mindmap/)
+
 Bộ sơ đồ tư duy tương tác (100% offline, hướng Trái → Phải) tích hợp đồng bộ **Trung tâm Ôn thi Nước rút 60 Phút**, **Từ điển 103 Khái niệm Học phần** cùng **2 hệ đề cương chính thức** của học phần **Marketing Thương mại điện tử — Đại học Thương mại**:
 
 1. **⚡ Trung tâm Ôn thi Nước rút 60 Phút (`60p Nước rút`):** Nén toàn bộ học phần thành 4 chặng thực chiến (**12 Định nghĩa Gốc mở bài** · **18 Cụm Khẩu Quyết phủ 100% 57 câu trọng tâm** · **4 Siêu Ví dụ Đa năng** · **10 Đáp án Phản biện 9–10đ & 6 Bẫy nhầm đề**) kèm đồng hồ đếm ngược `60:00` và chế độ tự nhẩm.

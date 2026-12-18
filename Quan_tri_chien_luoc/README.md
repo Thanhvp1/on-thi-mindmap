@@ -1,5 +1,7 @@
 # Mindmap Học phần: Quản trị Chiến lược (3 tín chỉ)
 
+> 🌐 **Học trực tuyến trên GitHub Pages (Click để mở ngay):** [**https://thanhvp1.github.io/on-thi-mindmap/Quan_tri_chien_luoc/**](https://thanhvp1.github.io/on-thi-mindmap/Quan_tri_chien_luoc/) · [🏠 Về Trang Chủ Lộ Trình](https://thanhvp1.github.io/on-thi-mindmap/)
+
 > **Mở trang học tập & ôn thi tương tác v6 (Khuyên dùng):** Mở trực tiếp [`index.html`](./index.html) bằng trình duyệt (100% offline) — bao gồm **Mindmap cây Trái → Phải theo thứ tự chuẩn**, **toàn bộ 263 nút chuẩn hóa 100% nội dung 225 trang Slide + thẻ gấp gọn `📘 Bổ sung chuyên sâu từ Giáo trình (452 tr.)`**, **Kho 55 câu hỏi Đề cương có sẵn Đáp án chi tiết + bộ đôi Ví dụ song song (`🏥 Ví dụ VINMEC thống nhất` + `🏢 Ví dụ Đề cương / Tiêu chuẩn: Vinamilk, Apple, Vingroup, Shopee, Holiday Inn...`)**, **12 bảng định lượng chuẩn toán học (`EFAS / IFAS / NLCT / CPM / QSPM`) + 26 bảng đối sánh (`BCG / TOWS / BSC / 4 Cấu trúc...`)**, **Kéo chuột đổi độ rộng & Thu phóng nội dung (`70%–160%`)**, **Tìm kiếm tức thì (`Ctrl+K`)** và **Xuất ảnh SVG/PNG 2x**.
 
 ---

@@ -1,5 +1,7 @@
 # Mindmap & Ngân hàng 41+2 Câu Ôn thi — Quản trị Dịch vụ (`TEMG2911`)
 
+> 🌐 **Học trực tuyến trên GitHub Pages (Click để mở ngay):** [**https://thanhvp1.github.io/on-thi-mindmap/Quan_tri_dich_vu/**](https://thanhvp1.github.io/on-thi-mindmap/Quan_tri_dich_vu/) · [🏠 Về Trang Chủ Lộ Trình](https://thanhvp1.github.io/on-thi-mindmap/)
+
 > **Mở bản học tập & ôn thi tương tác đẹp nhất (100% offline):** Mở trực tiếp file [`index.html`](./index.html) bằng trình duyệt (Chrome / Edge / Firefox — không cần Internet, không cần cài server). Gồm **184 nút chuẩn 132 trang Slide (8/2025) + thẻ gấp gọn `📘 Bổ sung chuyên sâu từ Giáo trình` (PGS.TS. Nguyễn Thị Nguyên Hồng, 2014)**, **Ngân hàng 41 câu chính thức Bộ môn mới (`Nhóm 1: 17 câu · Nhóm 2: 11 câu · Nhóm 3: 13 câu`) + 2 câu bảo toàn từ Đề cương cũ (`BS-C1, BS-C2` = tổng 43 thẻ câu)** với kiến trúc **Single Source of Truth (`EXAM_BANK`)**, **Barem chấm thi 10,0 điểm** (`N1: 3,0đ · N2: 3,0đ · N3: 4,0đ`), **Hệ sinh thái tinh gọn ĐÚNG 2 Dịch vụ Tủ xuyên suốt 6 chương** (*Tủ 1: Vận chuyển hành khách — Vietnam Airlines / Taxi Xanh SM – Grab / Xe buýt – Tàu hỏa · Tủ 2: Y tế – Khám chữa bệnh — Bệnh viện Vinmec / BV Bạch Mai / BHYT*), **Kéo thay đổi độ rộng & Thu phóng nội dung (`70%–160%`)**, **Thanh tiến độ kép**, **Tìm kiếm tức thì (`Ctrl+K`)** và **Xuất ảnh SVG/PNG 2x**.
 
 ---
